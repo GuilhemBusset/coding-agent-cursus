@@ -34,6 +34,40 @@ cd cursus/demos/harness
 mise exec -- npm run --silent pi -- --version
 ```
 
+### The research harness's sandbox
+
+Part 2's research harness takes its shell from [pi-sandbox](https://github.com/carderne/pi-sandbox)
+**0.9.0**, which the same `npm ci` installs. Each command runs in an OS sandbox, built from programs
+of the operating system: bubblewrap, socat and ripgrep on Linux, ripgrep on macOS, whose Seatbelt
+sandbox is built in. On Windows, use WSL. Install them once, with your package manager:
+
+```sh
+sudo apt install bubblewrap socat ripgrep   # Debian, Ubuntu, WSL
+sudo dnf install bubblewrap socat ripgrep   # Fedora
+sudo pacman -S bubblewrap socat ripgrep     # Arch
+brew install ripgrep                        # macOS
+```
+
+Then, from `cursus/demos/harness`, run one command in the sandbox, on the course's scripted model:
+
+```sh
+mise exec -- npm run --silent research -- -e ../../../../../tests/lessons/scripted-model.ts --model scripted/model --print 'CALL bash {"command":"echo sandboxed"}'
+```
+
+It prints `RESULT sandboxed`. `RESULT Not run: the shell's sandbox is off` means the sandbox did not
+start, and the harness ran nothing. In Pi's interactive view, the reason is in the first notice. On
+Ubuntu 24.04 and later, AppArmor keeps bubblewrap from creating the user namespace it needs. A
+profile for bubblewrap allows it, and only it:
+
+```sh
+printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap
+sudo apparmor_parser -r /etc/apparmor.d/bwrap
+```
+
+The sandbox's rules are in `research/workspace/.pi/sandbox.json`: the shell reads and writes that
+folder only, and reaches no network. The Session 02 tests run the shell in the sandbox too, so they
+need these programs.
+
 The live build runs on the course's inference endpoint,
 [research-harness-inference](https://github.com/GuilhemBusset/research-harness-inference). Its
 `coursework` pool serves an open-weight model during the sessions the instructor books. Install
