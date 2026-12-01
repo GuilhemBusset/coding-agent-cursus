@@ -33,10 +33,10 @@ needs them too.
 From the repository root:
 
 ```sh
-node tools/html-pages/tests/run-suite.mjs sessions/02-research-agents/tests/lessons/harness.test.mjs
-node tools/html-pages/check-page.mjs sessions/02-research-agents/cursus/01-harness.html
-node tools/html-pages/tests/run-suite.mjs sessions/02-research-agents/tests/lessons/research.test.mjs
-node tools/html-pages/check-page.mjs sessions/02-research-agents/cursus/02-research-harness.html
+node tools/html-pages/tests/run-suite.mjs sessions/02-agent-harness/tests/lessons/harness.test.mjs
+node tools/html-pages/check-page.mjs sessions/02-agent-harness/cursus/01-harness.html
+node tools/html-pages/tests/run-suite.mjs sessions/02-agent-harness/tests/lessons/research.test.mjs
+node tools/html-pages/check-page.mjs sessions/02-agent-harness/cursus/02-research-harness.html
 ```
 
 The suite installs Pi in `cursus/demos/harness/` with `npm ci` when it is missing.

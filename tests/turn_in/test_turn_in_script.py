@@ -571,7 +571,7 @@ def session_02_workspace():
 
 @pytest.mark.parametrize('permission', ['WRITE', 'READ'])
 def test_session_02_evidence_ignore_history_and_unrelated_work(session_02_workspace, permission):
-    s = Sandbox(session_02_workspace, nn='02', slug='research-agents', permission=permission)
+    s = Sandbox(session_02_workspace, nn='02', slug='agent-harness', permission=permission)
     target = s.course if permission == 'WRITE' else s.fork_name
     s.edit('runs/submission/harness/runs/baseline-01/trace.jsonl', '{"fixture": true}\n')
     s.edit('runs/private/practice.json', 'not homework\n')

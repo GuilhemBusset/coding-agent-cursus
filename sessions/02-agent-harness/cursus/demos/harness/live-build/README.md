@@ -27,7 +27,7 @@ class, open that file instead. Then reset, from the repository root. `git clean 
 the files the agent wrote: `workspace/.gitignore` ignores everything but the README.
 
 ```sh
-git restore sessions/02-research-agents/cursus/demos/harness/live-build/scratch.ts && git clean -fdX sessions/02-research-agents/cursus/demos/harness/live-build/workspace
+git restore sessions/02-agent-harness/cursus/demos/harness/live-build/scratch.ts && git clean -fdX sessions/02-agent-harness/cursus/demos/harness/live-build/workspace
 ```
 
 ## Start
@@ -35,7 +35,7 @@ git restore sessions/02-research-agents/cursus/demos/harness/live-build/scratch.
 From the repository root:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent pi
+cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent pi
 ```
 
 Put the editor with `scratch.ts` on one side of the screen and Pi on the other. Pi's header lists
@@ -239,7 +239,7 @@ provider `openai-codex`. Sign in once, as in the setup. Quit Pi with Ctrl+D and 
 the model as one more flag:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent pi -- --model openai-codex/gpt-6-luna
+cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent pi -- --model openai-codex/gpt-6-luna
 ```
 
 The last `--model` wins. Sub-agents start with the same flags, so they use the fallback too. The
@@ -259,7 +259,7 @@ Quit Pi with Ctrl+D, then reset as in [Before class](#before-class).
 - To run the finished harness:
 
   ```sh
-  cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent solution
+  cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent solution
   ```
 
 `../../../../tests/lessons/harness.test.mjs` runs `solution.ts` and the two Step 3 blocks above in Pi

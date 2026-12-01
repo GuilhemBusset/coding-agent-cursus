@@ -19,7 +19,7 @@ Installation needs internet access; viewing generated HTML needs only a browser.
 From the repository root, install the pinned Node and Pi versions for the live build.
 
 ```sh
-cd sessions/02-research-agents
+cd sessions/02-agent-harness
 mise trust mise.toml
 mise install
 mise exec -- npm --prefix cursus/demos/harness ci
@@ -115,8 +115,8 @@ the token in `~/.pi/agent/auth.json`:
 mise exec -- npx pi auth login openai-codex
 ```
 
-The [runbook](../sessions/02-research-agents/cursus/demos/harness/live-build/README.md) has every
-step, and the switch to the fallback. The [deck](../sessions/02-research-agents/cursus/01-harness.html)
+The [runbook](../sessions/02-agent-harness/cursus/demos/harness/live-build/README.md) has every
+step, and the switch to the fallback. The [deck](../sessions/02-agent-harness/cursus/01-harness.html)
 opens directly from disk.
 
 ### Claude Code, Codex or OpenCode on the endpoint

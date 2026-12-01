@@ -302,7 +302,7 @@ figure:has(> [data-prob-chart]) > figcaption { color: var(--secondary); margin-b
   <a class="skip-link" href="#content">Skip to slides</a>
   <div class="shell">
     <header class="masthead">
-      <p class="eyebrow">Session 2 · Research agents</p>
+      <p class="eyebrow">Agent harness · Part 2</p>
       <h1 id="deck-title">Build a research harness</h1>
       <p class="lede">Teams turn a small agent harness into one that does research, then keep only the parts their runs justify.</p>
     </header>
@@ -322,7 +322,7 @@ figure:has(> [data-prob-chart]) > figcaption { color: var(--secondary); margin-b
             <p>The question is about the subject of today. Its sources are four arXiv abstracts, one sentence per line, so <code>[swe-agent L5]</code> names one sentence. A class can bring its own question instead.</p>
             <div class="notes-prompt">
               <p><strong>Do:</strong> run the harness as shipped once, and keep the run for the end. <button type="button" data-copy="run-base" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
-              <pre id="run-base">cd sessions/02-research-agents/cursus/demos/harness &amp;&amp; PARTS=none mise exec -- npm run --silent research:run</pre>
+              <pre id="run-base">cd sessions/02-agent-harness/cursus/demos/harness &amp;&amp; PARTS=none mise exec -- npm run --silent research:run</pre>
             </div>
             <p><strong>Transition:</strong> “Which parts does a harness need to do research?”</p>
           </div>
@@ -442,7 +442,7 @@ figure:has(> [data-prob-chart]) > figcaption { color: var(--secondary); margin-b
             <p><strong>Report-back:</strong> three minutes a team. Each posts its file and its <code>evals/</code> folder in the course chat. Copy them into <code>research/</code>, run the harness with every part, and compare with the run from slide 1.</p>
             <div class="notes-prompt">
               <p>Run the harness with every part: <button type="button" data-copy="run-all" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
-              <pre id="run-all">cd sessions/02-research-agents/cursus/demos/harness &amp;&amp; mise exec -- npm run --silent research:run</pre>
+              <pre id="run-all">cd sessions/02-agent-harness/cursus/demos/harness &amp;&amp; mise exec -- npm run --silent research:run</pre>
             </div>
           </div>
         </details>

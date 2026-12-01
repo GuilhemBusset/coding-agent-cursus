@@ -10,20 +10,20 @@ Set up Session 02 first ([setup](../../../../../../setup/README.md#session-02-in
 From the repository root, talk to the harness in Pi:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent research
+cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent research
 ```
 
 Or ask it the question in `workspace/question.md` once, and print its answer:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent research:run
+cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent research:run
 ```
 
 Each run writes `research/runs/<id>/trace.jsonl`, a trace of every step, and `brief.md`, its answer.
 `PARTS` names the parts to load, all four by default. `PARTS=none` runs the harness as shipped:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && PARTS=none mise exec -- npm run --silent research:run
+cd sessions/02-agent-harness/cursus/demos/harness && PARTS=none mise exec -- npm run --silent research:run
 ```
 
 If a part fails to load, Pi names it and the error, and runs without it. Fix it, then type `/reload`.
@@ -109,13 +109,13 @@ from the course's tests, `tests/lessons/scripted-model.ts`. Each prompt is one t
 the run's `trace.jsonl`:
 
 ```sh
-cd sessions/02-research-agents/cursus/demos/harness && mise exec -- npm run --silent research -- -e ../../../../../tests/lessons/scripted-model.ts --model scripted/model --print 'CALL read_file {"path":"sources/swe-agent.md"}' ECHO
+cd sessions/02-agent-harness/cursus/demos/harness && mise exec -- npm run --silent research -- -e ../../../../../tests/lessons/scripted-model.ts --model scripted/model --print 'CALL read_file {"path":"sources/swe-agent.md"}' ECHO
 ```
 
 Your coding agent can write most of the code. Make it plan first, as in Session 1:
 
 ```text
-We are building the <part> part, research/parts/<file>, in sessions/02-research-agents/cursus/demos/harness/. Read research/README.md, research/contracts.ts and our file. Change only our file, and write our eval in research/evals/<part>/. Before any code, propose the failure our part fixes, the cases of our eval (each an input and the output it must give), and what the model will read from our tools. Wait for my approval.
+We are building the <part> part, research/parts/<file>, in sessions/02-agent-harness/cursus/demos/harness/. Read research/README.md, research/contracts.ts and our file. Change only our file, and write our eval in research/evals/<part>/. Before any code, propose the failure our part fixes, the cases of our eval (each an input and the output it must give), and what the model will read from our tools. Wait for my approval.
 ```
 
 ## At the end: keep or revert
@@ -144,4 +144,4 @@ them into `research/` and runs the harness with every part on the question.
 
 Replace `workspace/question.md` and the files in `workspace/sources/`: one `.md` file per source,
 named by a short ID, one sentence per line. To bring the example back, delete your sources and run
-`git checkout -- sessions/02-research-agents/cursus/demos/harness/research/workspace`.
+`git checkout -- sessions/02-agent-harness/cursus/demos/harness/research/workspace`.
