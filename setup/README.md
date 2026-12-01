@@ -55,13 +55,16 @@ mise exec -- npm run --silent research -- -e ../../../../../tests/lessons/script
 ```
 
 It prints `RESULT sandboxed`. `RESULT Not run: the shell's sandbox is off` means the sandbox did not
-start, and the harness ran nothing. In Pi's interactive view, the reason is in the first notice. On
-Ubuntu 24.04 and later, AppArmor keeps bubblewrap from creating the user namespace it needs. A
-profile for bubblewrap allows it, and only it:
+start, and the harness ran nothing. In Pi's interactive view, the reason is in the first notice.
+
+On Ubuntu 24.04 and later, AppArmor strips the capabilities of the user namespaces the sandbox
+creates; 25.04 and later also strip them from every program bubblewrap starts. WSL has no AppArmor
+and needs nothing. As the sandbox runtime's README advises, lift both restrictions until the next
+reboot, then run the check again:
 
 ```sh
-printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap
-sudo apparmor_parser -r /etc/apparmor.d/bwrap
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+if [ -e /etc/apparmor.d/bwrap-userns-restrict ]; then sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict; fi
 ```
 
 The sandbox's rules are in `research/workspace/.pi/sandbox.json`: the shell reads and writes that
