@@ -61,14 +61,12 @@ paths = [
   ".agents/skills/turn-in/**",
   ".claude/skills/turn-in/**",
   "sessions/*/exercises/turn-in-check.sh",
-  "sessions/02-research-agents_bkp/.gitignore",
 ]
 
 # tests/sessions: the repository's rules for every session (ADR 0001): its Python imports nothing
 # from outside the session, and its default install stays light.
 [units.session-layout]
-paths = ["tests/sessions/**", "sessions/**/*.py", "sessions/*/pyproject.toml", "sessions/**/*.pth",
-         "sessions/02-research-agents_bkp/package*.json", "sessions/02-research-agents_bkp/mise.toml", "setup/cursus.code-workspace"]
+paths = ["tests/sessions/**", "sessions/**/*.py", "sessions/*/pyproject.toml", "sessions/**/*.pth"]
 
 # The implement loop engine tests run ship.sh, the loop guard and the hooks for real, check
 # setup/browser-libs.py against Playwright's package list, and plan against a few repo files.
@@ -116,7 +114,6 @@ paths = [
   "tests/turn_in/**",
   "tests/sessions/**",
   "setup/student/*.py",
-  "setup/session-02-research-agents.py",
   "tests/student_setup/**",
 ]
 
