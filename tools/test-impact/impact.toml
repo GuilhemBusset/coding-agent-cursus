@@ -198,6 +198,8 @@ harness = ["sessions/02-agent-harness/cursus/01-harness.html", "sessions/02-agen
 research = ["sessions/02-agent-harness/cursus/02-research-harness.html", "sessions/02-agent-harness/cursus/demos/harness/research/**",
             "sessions/02-agent-harness/cursus/demos/harness/package*.json", "sessions/02-agent-harness/cursus/demos/harness/backend.ts",
             "sessions/02-agent-harness/tests/lessons/scripted-model.ts"]
+# Session 3's tour comparison, two-host trial and speaker commands.
+fleet = ["sessions/03-research-fleet/cursus/01-fleet.html", "sessions/03-research-fleet/cursus/02-referee.html"]
 # The page tooling: the shared components page, the templates and assets, the checker.
 components-a11y = ["sessions/01-fundamentals/cursus/demos/components.html", "tools/html-pages/assets/**"]
 components-tooling = ["sessions/01-fundamentals/cursus/demos/components.html", "tools/html-pages/templates/**", "tools/html-pages/assets/**"]

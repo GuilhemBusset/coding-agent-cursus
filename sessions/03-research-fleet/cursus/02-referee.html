@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en" data-page-kind="deck" data-design-system="cursus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The eight-minute trial</title>
+  <!-- shared-style:begin -->
+  <style>/* Shared editorial primitives. Keep content readable before enhancement. */
+:root {
+  color-scheme: dark;
+  --paper: #0A1013;
+  --sheet: #111B1F;
+  --ink: #E3ECE7;
+  --secondary: #A3B3AD;
+  --muted: #8FA39B;
+  --rule: #2B3B3F;
+  --faint: #18252A;
+  --accent: #3EC3A9;
+  --accent-soft: #153B35;
+  --amber: #E4A94A;
+  --amber-soft: #3D2F17;
+  --red: #F07A70;
+  --red-soft: #3F1F1C;
+  --on: #0A1013;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --space: clamp(1rem, 3vw, 2rem);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.65 var(--sans); }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+::selection { background: var(--accent); color: var(--paper); }
+.skip-link { position: absolute; top: .5rem; left: 1rem; padding: .5rem 1rem; background: var(--sheet); z-index: 10; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.shell { width: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: var(--space); }
+.masthead { border-bottom: 1px solid var(--rule); padding-block: var(--space); margin-bottom: var(--space); }
+.eyebrow, .label { color: var(--accent); font: 600 .8125rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); max-width: 20ch; margin: .5rem 0 1rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); margin-block: 0 1rem; }
+h3 { font-size: 1.25rem; margin-block: 0 .75rem; }
+p, ul, ol, pre, table, details { margin-block: 0 1.25rem; }
+li + li { margin-top: .5rem; }
+.lede { font-size: clamp(1.125rem, 2vw, 1.4rem); color: var(--secondary); max-width: 60ch; }
+.prose { max-width: 72ch; }
+.prose > section { margin-block: 2.5rem; }
+.muted, .source { color: var(--muted); }
+.source { font-size: .875rem; margin-top: 1.5rem; }
+.accent { color: var(--accent); }
+.amber { color: var(--amber); }
+.warning { color: var(--red); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space); }
+.grid > * { min-width: 0; }
+.process-figure { margin: 1.5rem 0; }
+.process-figure figcaption { color: var(--secondary); margin-bottom: 1rem; }
+.process { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.process > li { position: relative; flex: 1 1 13rem; display: flex; flex-direction: column; justify-content: center; gap: .5rem; min-width: 0; margin: 0; padding: 1.25rem .5rem 1.25rem 2rem; border-block: 1px solid var(--rule); }
+.process > li + li::before { content: "→"; position: absolute; left: .125rem; top: 50%; transform: translateY(-50%); color: var(--muted); font: 1.5rem var(--mono); }
+.process strong, .process-value { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; overflow-wrap: anywhere; }
+.process .metric { font-size: 3rem; margin: 0; }
+.process > li > span:last-child:not(.label) { color: var(--secondary); }
+@media (max-width: 599px) {
+  .process { flex-direction: column; gap: 2rem; }
+  .process > li { flex-basis: auto; padding-inline: .5rem; }
+  .process > li + li::before { content: "↓"; left: 50%; top: -1.75rem; transform: translateX(-50%); }
+}
+.panel { background: var(--sheet); border-top: 2px solid var(--rule); padding: var(--space); }
+.callout { border-left: 3px solid var(--accent); padding: .75rem 1.25rem; background: var(--sheet); margin-block: 1.5rem; }
+.callout > :last-child, .panel > :last-child { margin-bottom: 0; }
+code, pre, output, .metric { font-family: var(--mono); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+pre { padding: 1.25rem; background: var(--sheet); border: 1px solid var(--rule); overflow-x: auto; line-height: 1.6; }
+pre code { overflow-wrap: normal; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 1.25rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; color: var(--secondary); padding-bottom: .75rem; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 650; }
+td code { overflow-wrap: normal; }
+details { border-block: 1px solid var(--rule); padding: 1rem 0; }
+summary { cursor: pointer; font-weight: 650; min-height: 44px; padding-block: .5rem; }
+details[open] summary { margin-bottom: 1rem; }
+button, input, select, textarea { font: inherit; }
+select, textarea, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) { max-width: 100%; min-height: 44px; padding: .5rem .75rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--muted); border-radius: .2rem; }
+textarea { width: 100%; min-height: 7rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+button { min-height: 44px; min-width: 44px; padding: .5rem 1rem; border: 1px solid var(--muted); border-radius: .2rem; color: var(--ink); background: var(--sheet); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:disabled { color: var(--muted); cursor: default; border-color: var(--rule); }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+label { display: block; font-weight: 650; margin-bottom: .5rem; }
+.metric { font-size: clamp(1.75rem, 4vw, 3rem); font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: .5rem; }
+dl { margin: 0; }
+dd { margin-inline: 0; }
+meter, .meter { width: 100%; height: 1rem; }
+meter::-webkit-meter-bar { background: var(--faint); border: 1px solid var(--rule); border-radius: 0; }
+meter::-webkit-meter-optimum-value { background: var(--accent); }
+meter::-webkit-meter-suboptimum-value { background: var(--amber); }
+meter::-webkit-meter-even-less-good-value { background: var(--red); }
+meter::-moz-meter-bar { background: var(--accent); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--amber); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--red); }
+svg { display: block; max-width: 100%; height: auto; }
+svg text { fill: var(--ink); font-family: var(--sans); }
+svg .mono { font-family: var(--mono); }
+svg line { stroke: var(--rule); }
+.f-ink { fill: var(--ink); } .f-secondary { fill: var(--secondary); } .f-muted { fill: var(--muted); }
+.f-paper { fill: var(--paper); } .f-sheet { fill: var(--sheet); } .f-rule { fill: var(--rule); } .f-faint { fill: var(--faint); }
+.f-accent { fill: var(--accent); } .f-accent-soft { fill: var(--accent-soft); }
+.f-amber { fill: var(--amber); } .f-amber-soft { fill: var(--amber-soft); }
+.f-red { fill: var(--red); } .f-red-soft { fill: var(--red-soft); } .f-on { fill: var(--on); } .f-none { fill: none; }
+.s-ink { stroke: var(--ink); } .s-secondary { stroke: var(--secondary); } .s-muted { stroke: var(--muted); }
+.s-rule { stroke: var(--rule); } .s-accent { stroke: var(--accent); } .s-amber { stroke: var(--amber); }
+.s-red { stroke: var(--red); } .s-sheet { stroke: var(--sheet); } .s-none { stroke: none; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1rem; color: var(--muted); font-size: .875rem; }
+[data-slide] { padding: var(--space); background: var(--sheet); border-top: 2px solid var(--rule); margin-block: 0 1.5rem; scroll-margin-top: 1rem; }
+[data-slide] .panel, [data-slide] pre { background: var(--paper); }
+[data-slide] > :last-child { margin-bottom: 0; }
+[data-deck-nav] { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .5rem; }
+[data-slide-status] { color: var(--secondary); font: .875rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+@media screen and (min-width: 800px) and (min-height: 600px) {
+  [data-deck-paged] .shell { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .75rem; padding-block: .75rem; }
+  [data-deck-paged] .masthead { margin: 0; padding: 0 0 .5rem; }
+  [data-deck-paged] .masthead .eyebrow { margin-bottom: .25rem; }
+  [data-deck-paged] .masthead h1 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2rem); margin: 0 0 .25rem; }
+  [data-deck-paged] .masthead .lede { max-width: none; font-size: 1rem; margin: 0; }
+  [data-deck-paged] [data-deck] { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .5rem; }
+  [data-deck-paged] [data-slide] { grid-area: 1 / 1; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 1.25rem 1.5rem; }
+  [data-deck-paged] [data-slide] { display: flex; flex-direction: column; justify-content: safe center; }
+  /* Keep intrinsic content height so dense slides scroll from their first line. */
+  [data-deck-paged] [data-slide] > * { flex-shrink: 0; }
+  [data-deck-paged] [data-slide] h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+  [data-deck-paged] [data-slide] > .eyebrow { margin-bottom: .75rem; }
+  [data-deck-paged] [data-slide] > .callout { margin-block: .5rem; padding-block: .5rem; }
+  [data-deck-paged] [data-deck-nav] { grid-area: 2 / 1; }
+  [data-deck-paged] footer { margin: 0; padding-top: .5rem; }
+  [data-deck-paged] .process-figure { margin-block: .5rem; }
+  [data-deck-paged] .process-figure figcaption { margin-bottom: .5rem; }
+  [data-deck-paged] .process { margin-bottom: .5rem; }
+  [data-deck-paged] .process > li { padding-block: .5rem; }
+  [data-deck-paged] .process strong, [data-deck-paged] .process-value { font-size: clamp(1.35rem, 2.4vw, 1.95rem); }
+  [data-deck-paged] .process > li > span:last-child:not(.label) { font-size: 1.125rem; }
+  [data-deck-paged] .process .metric { font-size: 2.25rem; }
+}
+/* components:begin */
+/* Shared interaction components; contracts in GUIDE.md, Interaction components. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+[data-predict], [data-formula], [data-stepper] { margin-block: 1.5rem; }
+[data-predict-question] { margin: 0 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: .2rem; min-width: 0; }
+[data-predict-question] legend { font-weight: 650; padding-inline: .25rem; }
+[data-predict-question] .choice { display: flex; align-items: center; gap: .75rem; margin: 0; }
+[data-predict-question] .choice + .choice { margin-top: .25rem; }
+[data-predict-question] .choice label { flex: 1 1 auto; min-width: 0; margin: 0; padding-block: .5rem; font-weight: 400; cursor: pointer; }
+[data-predict] input[type="radio"] { flex: none; width: 44px; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+[data-predict] input[type="radio"]:disabled, [data-predict] input[type="radio"]:disabled + label { cursor: default; }
+[data-predict-result] { margin: 1rem 0 .5rem; color: var(--ink); font-weight: 650; }
+[data-predict-result]:empty { display: none; }
+[data-predict-answer] { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--paper); }
+[data-predict-answer] > :last-child { margin-bottom: 0; }
+.predict-actions, .formula-row, [data-step-controls] { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+[data-predict-status], [data-step-status] { margin: .75rem 0 0; color: var(--ink); font: .875rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+figure:has(> [data-prob-chart]) { margin-inline: 0; }
+figure:has(> [data-prob-chart]) > figcaption { color: var(--secondary); margin-bottom: 1rem; }
+[data-prob-chart] { list-style: none; padding: 0; margin: 0 0 1rem; }
+[data-prob-row] { display: grid; grid-template-columns: clamp(4.5rem, 25%, 9rem) minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; }
+[data-prob-row] + [data-prob-row] { margin-top: .5rem; }
+[data-prob-label] { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+[data-prob-row][data-highlight] [data-prob-label] { font-weight: 700; }
+[data-prob-value] { grid-column: 3; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.prob-bar { grid-column: 2; width: 100%; height: 1rem; overflow: visible; }
+[data-formula] output { display: block; margin-block: .5rem 1rem; color: var(--ink); overflow-wrap: anywhere; }
+[data-step-stage] { padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: .2rem; min-height: 44px; }
+[data-step-stage] > [data-step] > :last-child { margin-bottom: 0; }
+[data-step-stage] > [data-step] + [data-step] { margin-top: 1.25rem; }
+[data-step-controls] { margin-top: .75rem; }
+[data-step-controls] [data-step-status] { margin: 0; }
+@media print {
+  [data-predict-answer][hidden], [data-stepper] [data-step][hidden] { display: block !important; }
+  .predict-actions, [data-predict-status], [data-step-controls], [data-formula-reset] { display: none !important; }
+}
+/* components:end */
+@media (prefers-reduced-motion: no-preference) {
+  button, a { transition: color .15s ease, border-color .15s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  :root { color-scheme: light; --paper: #fff; --sheet: #fff; --ink: #14212B; --secondary: #34443D; --muted: #46584F; --rule: #BBC8C0; --faint: #E4EAE5; --accent: #086553; --accent-soft: #D2EAE2; --amber: #80510C; --amber-soft: #F3E4C6; --red: #A32922; --red-soft: #F6DAD5; --on: #fff; }
+  body { font-size: 11pt; }
+  .shell { width: 100%; padding: 0; }
+  .skip-link, [data-deck-nav], .lab-controls { display: none !important; }
+  [data-slide][hidden], [data-slide] { display: block !important; min-height: 0 !important; break-before: page; margin: 0; }
+  [data-slide]:first-of-type { break-before: auto; }
+  h1, h2, h3, summary { break-after: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { overflow-wrap: anywhere; }
+  .table-wrap { overflow: visible; }
+  tr, .callout, .panel { break-inside: avoid; }
+  /* Modern browsers expose closed disclosure content without JavaScript. */
+  details::details-content { display: block; content-visibility: visible; height: auto; }
+  details > :not(summary) { display: block !important; }
+  a { color: inherit; }
+}
+</style>
+  <!-- shared-style:end -->
+  <style>
+/* Session 03 · Each slide keeps its talk track and commands in the disclosure. */
+.frame { margin-block: auto; min-width: 0; }
+.frame > :last-child { margin-bottom: 0; }
+.frame .eyebrow { margin-bottom: .65rem; }
+.frame h2 { margin-bottom: 1.2rem; }
+[data-slide] .frame .opening { max-width: 21ch; font-size: clamp(2.5rem,5vw,4.6rem); line-height: 1.045; letter-spacing: -.05em; }
+.say { font-size: clamp(1.13rem,1.76vw,1.45rem); color: var(--secondary); line-height: 1.42; max-width: 72ch; }
+.say strong, .band strong { color: var(--ink); }
+.band { margin-top: 1.2rem; padding: .62rem 1rem; border-left: 4px solid var(--accent); background: var(--paper); color: var(--secondary); font-size: 1.14rem; line-height: 1.45; }
+.band.caution { border-color: var(--amber); }
+.cite { margin: 1rem 0 0; padding-top: .55rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); line-height:1.45; }
+.pair, .trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; }
+.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair > *, .trio > * { min-width: 0; }
+.strips > * { border-top: 2px solid var(--rule); padding: .88rem 0; }
+.strips strong { display: block; font-size: clamp(1.23rem,1.88vw,1.58rem); line-height: 1.2; margin-bottom: .45rem; }
+.strips p { color: var(--secondary); margin: 0; font-size: 1.15rem; line-height: 1.48; }
+.frame pre { font-size: clamp(1rem, 1.56vw, 1.25rem); padding: .88rem 1.12rem; margin-bottom: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.frame pre code { font-size: inherit; }
+.frame figure { margin: 1rem 0; }
+.frame figcaption { color: var(--secondary); margin-top: .52rem; font-size: 1rem; line-height:1.4; }
+.frame .metric { font-size: clamp(2.25rem, 4vw, 3.6rem); font-weight: 650; }
+.frame h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+.frame .stack { list-style: none; margin: 0; padding: 0; }
+.stack li { display:grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: .3rem 1.5rem; border-top: 1px solid var(--rule); margin: 0; padding: .8rem 0; font-size: clamp(1.05rem,1.6vw,1.25rem); line-height: 1.38; }
+.stack li > span { color: var(--secondary); }
+.stack li > strong { color: var(--accent); }
+.terminal { margin: 0 0 1.2rem; background: var(--paper); border: 1px solid var(--rule); }
+.terminal .label { display: block; padding: .55rem 1rem; margin: 0; border-bottom: 1px solid var(--rule); }
+.terminal.remote .label { color: var(--amber); }
+.terminal pre { border: 0; margin: 0; }
+.terminal pre code { color: var(--ink); }
+.frame .brief { border-left: 4px solid var(--accent); margin: .7rem 0 1.4rem; padding: .23rem 0 .23rem 1.18rem; font-size: clamp(1.38rem,2.4vw,2.05rem); font-weight: 600; line-height: 1.32; max-width: 54ch; letter-spacing: -.02em; }
+.frame kbd { display:inline-block; padding:.13rem .5rem; border: 1px solid var(--muted); border-bottom-width: 3px; border-radius:.25rem; font: 600 .95em var(--mono); color:var(--ink); background:var(--faint); }
+.order { display:flex; align-items:stretch; gap:.3rem; list-style:none; margin:0; padding:0; }
+.order > li { position:relative; flex:1; min-width:0; padding:.85rem 1.1rem .85rem 0; margin:0; border-block: 1px solid var(--rule); }
+.order > li + li { padding-left:2.1rem; }
+.order > li + li::before { content:"→"; position:absolute; left:0; top:calc(50% - .8rem); font:1.65rem/1 var(--mono); color:var(--muted); }
+.order strong, .order span { display:block; }
+.order strong { font-size:clamp(1.22rem,2vw,1.65rem); margin:.18rem 0; line-height:1.25; }
+.order span:last-child { color:var(--secondary); font-size:1.11rem; line-height:1.45; }
+.frame .diagram { margin: 0; }
+.diagram svg { width:100%; }
+.diagram text { font-size:18px; font-weight:600; }
+.frame .linkline { margin:1.1rem 0 0; }
+[data-copy] { margin-left:.4rem; }
+@media screen and (min-width:800px) and (min-height:600px) {
+  [data-deck-paged] .masthead .lede { display:none; }
+  [data-deck-paged] .masthead { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  [data-deck-paged] .masthead h1 { font-size:1.32rem; font-weight:600; }
+  [data-deck-paged] [data-slide] { padding:1.2rem clamp(1.25rem,3vw,2.5rem) .4rem; }
+  [data-deck-paged] [data-slide] h2:not(.opening) { font-size: clamp(1.85rem,3.06vw,2.74rem); }
+}
+@media (max-width:799px) {
+  .pair, .trio { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  .stack li { grid-template-columns:1fr; }
+  .frame pre { padding:.76rem; }
+  .order { display:block; }
+  .order > li, .order > li + li { padding:.7rem 0; border-bottom:none; }
+  .order > li + li::before { content:none; }
+  .terminal { margin-bottom:.65rem; }
+}
+@media screen and (min-width:800px) and (min-height:600px) and (max-height:790px) {
+  .frame h2 { margin-bottom: .95rem; }
+  .frame .band, .frame .cite { margin-top:.8rem; }
+  .frame .say { margin-bottom:.8rem; }
+  .frame .terminal { margin-bottom:.8rem; }
+  .frame .stack li { padding-block:.56rem; }
+  .frame .brief { margin-block:.55rem .95rem; }
+  .frame figure { margin-block:.7rem; }
+}
+@media screen and (min-width:800px) and (min-height:600px) and (max-height:714px),
+       screen and (min-width:800px) and (max-width:1010px) and (min-height:600px) {
+  [data-deck-paged] .shell { gap:.28rem; padding-block:.3rem; }
+  [data-deck-paged] [data-slide] { padding:.65rem 1.3rem .1rem; }
+  [data-deck-paged] [data-slide] h2:not(.opening) { font-size:clamp(1.72rem,3.1vw,2.12rem); margin-bottom:.7rem; }
+  [data-deck-paged] .frame .opening { font-size:clamp(2.4rem,5vw,3.35rem); }
+  [data-deck-paged] .frame .say { font-size:1.08rem; line-height:1.36; margin-bottom:.6rem; }
+  [data-deck-paged] .frame .stack li { padding-block:.45rem; font-size:1.05rem; }
+  [data-deck-paged] .frame .strips p, [data-deck-paged] .frame .band, [data-deck-paged] .frame .order span:last-child { font-size:1.04rem; line-height:1.35; }
+  [data-deck-paged] .frame .band { margin-top:.65rem; padding-block:.48rem; }
+  [data-deck-paged] .frame pre { padding:.62rem .85rem; font-size:1rem; line-height:1.4; }
+  [data-deck-paged] .frame .terminal .label { padding-block:.35rem; }
+  [data-deck-paged] .frame .brief { font-size:1.36rem; }
+  [data-deck-paged] .speaker-notes { margin-top:.4rem; }
+  [data-deck-paged] [data-deck-nav] { padding-block:.15rem; }
+  [data-deck-paged] footer { margin:0; padding-top:.25rem; }
+}
+@media print {
+  .frame .opening { font-size:2.65rem; }
+  [data-copy] { display:none; }
+  .frame pre { font-size:.9rem; }
+  .frame .order { display:block; }
+  .order > li + li { padding-left:0; }
+  .order > li + li::before { content:none; }
+}
+
+/* The team brief, two simultaneous trials and the report-back. */
+.plate-hero { display:grid; grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); align-items:center; gap:1.55rem; }
+#brief .frame .opening { font-size:clamp(2.2rem,4vw,3.55rem); line-height:1.06; max-width: none; }
+.plate-hero .say { margin-bottom:1rem; }
+.plate-hero .say:last-child { margin-bottom:0; }
+.rounds { margin-bottom:1rem; }
+#plate pre code { overflow-wrap:anywhere; }
+.plate-hero figure { margin:0; }
+.plate-hero svg { width:100%; max-height: min(34vh,18rem); }
+.plate-hero figcaption { text-align:center; font-size:.94rem; }
+.rounds { display:grid; grid-template-columns: minmax(6rem,1fr) repeat(2,minmax(0,2.1fr)); gap:.44rem .8rem; align-items:center; }
+.rounds span { padding:.28rem .3rem; color:var(--secondary); font-size:1.07rem; }
+.rounds strong { padding:.71rem .94rem; font-size:clamp(1.13rem,1.85vw,1.48rem); line-height:1.35; }
+.method-a { color:var(--accent); background:var(--accent-soft); border-left:3px solid var(--accent); }
+.method-b { color:var(--amber); background:var(--amber-soft); border-left:3px solid var(--amber); }
+.rounds b { font:600 1.19rem var(--mono); }
+.rounds span:first-child { padding-left:0; }
+.returns { margin:.6rem 0 .4rem; display:grid; grid-template-columns:1fr 1.15fr 1.15fr 1.05fr; gap:.65rem 1.12rem; align-items:center; }
+.returns .colhead { color:var(--secondary); font:1rem/1.3 var(--mono); }
+.returns .method { font-size:1.25rem; }
+.returns input, .returns output { font:600 1.18rem/1.2 var(--mono); width:100%; font-variant-numeric:tabular-nums; min-width:0; }
+.returns output { text-align:right; }
+.returns label { margin:0; min-width:0; }
+.returns .colhead:nth-child(4) { text-align:right; }
+.readout { font-size:1.15rem; line-height:1.4; margin:.8rem 0 .55rem; }
+.result-actions { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.result-actions small { color:var(--secondary); font-size:.98rem; }
+#result-source { color:var(--amber); padding-right:.3rem; }
+#decision .say { margin-bottom:.75rem; }
+#decision button { padding-block:.35rem; }
+@media (max-width:799px) {
+  .plate-hero { grid-template-columns: minmax(0,1fr); gap:1.12rem; }
+  .plate-hero svg { max-height:16rem; }
+  .rounds { grid-template-columns: 3.6rem 1fr 1fr; gap:.35rem; }
+  .rounds b { font-size:.94rem; }
+  .rounds span { font-size:.95rem; line-height:1.36; }
+  .rounds strong { font-size:1.04rem; padding:.46rem .37rem; }
+  .returns { gap:.45rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .returns .colhead { display:none; }
+  .returns .method { grid-column:1 / -1; margin-top:.4rem; border-top:1px solid var(--rule); padding-top:.5rem; }
+  .returns label::before { content:attr(data-host); color:var(--secondary); font-size:.93rem; display:block; padding-bottom:.25rem; }
+  .returns output { grid-column:1 / -1; font-size:1.05rem; }
+  .returns output::before { content:"Longer tour  "; color:var(--secondary); font-size:.94rem; }
+  .returns input { font-size:1.04rem; }
+}
+@media screen and (min-width:800px) and (max-height:699px) {
+  #brief .frame .opening { font-size:clamp(2rem,3.8vw,3rem); }
+  .returns { margin-block:.35rem; gap:.5rem; }
+  .returns input,.returns output { font-size:1.04rem; }
+  .readout { margin-block:.55rem; font-size:1rem; }
+  .rounds strong { padding-block:.55rem; }
+}
+@media print {
+  .result-actions button { display:none; }
+  .returns input,.returns output { font-size:1rem; }
+  #brief .frame .opening { font-size:2.5rem; }
+}
+
+/* Speaker notes, as in Session 1: at the bottom of the slide, collapsed. */
+.speaker-notes { margin: .75rem 0 0; padding: 0; border-top: 1px dashed var(--rule); border-bottom: 0; font-size: .9375rem; line-height: 1.55; }
+.speaker-notes > summary { min-height: 44px; padding-block: .6rem 0; color: var(--muted); font: 600 .8125rem/1.5 var(--mono); letter-spacing: .06em; }
+.speaker-notes[open] > summary { margin-bottom: .5rem; }
+.notes-body { max-height: min(40vh, 22rem); overflow-y: auto; overflow-wrap: anywhere; padding: .25rem .75rem .25rem 0; color: var(--secondary); }
+.notes-body p { margin-bottom: .6rem; }
+.notes-body > :last-child { margin-bottom: 0; }
+.notes-body strong { color: var(--ink); }
+.notes-prompt pre { margin: .4rem 0 .8rem; padding: .75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.5 var(--mono); }
+.notes-prompt button { margin-left: .4rem; }
+@media print { .notes-body { max-height: none; overflow: visible; color: inherit; } }
+  </style>
+  <meta name="cursus-theme-sha256" content="e7c68aab92bb43799e27bdb9f98e0a0bd2992a7a2d983d889c0b6b306f1511f5">
+  <meta name="cursus-script-sha256" content="7ff3abc6b625adc1137abf124a18271a847d2f3a139724f99eeb8e6ae6a74986">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to slides</a>
+  <div class="shell">
+    <header class="masthead">
+      <p class="eyebrow">Session 03 · Part 2</p>
+      <h1 id="deck-title">The eight-minute trial</h1>
+      <p class="lede">Use your agents to test two competing methods on two hosts in one hour.</p>
+    </header>
+    <main id="content" data-deck tabindex="-1" aria-labelledby="deck-title">
+      <section id="brief" data-slide tabindex="-1" aria-labelledby="brief-title">
+        <div class="frame">
+          <p class="eyebrow">The open challenge · 60 minutes</p>
+          <h2 id="brief-title" class="opening">How short can you make <span class="accent">the tour?</span></h2>
+          <div class="plate-hero">
+            <div>
+              <p class="say">An inspection camera must visit <strong>100,000 marks</strong> on a plate and return to its starting point.</p>
+              <p class="say">Each method gets <strong>eight minutes per host</strong>. Minimize the longer of its two tours.</p>
+            </div>
+          <figure>
+          <svg viewBox="0 0 336 280" role="img" aria-label="Illustrative closed path visiting 120 marks on a plate">
+            <rect x="1" y="1" width="334" height="278" class="s-rule f-paper" stroke-width="2"/>
+            <polyline points="41,12 66,10 98,12 119,20 153,21 188,15 208,13 244,20 267,14 289,13 323,15 326,41 298,35 264,40 237,47 216,42 187,38 149,40 133,40 93,42 73,46 44,35 46,68 74,71 92,66 119,72 152,77 183,72 211,72 242,68 259,66 299,72 316,69 322,103 300,94 265,104 240,102 210,93 189,99 150,94 132,96 102,94 63,102 47,102 45,127 70,131 93,129 132,130 158,125 186,128 217,127 237,131 273,130 295,133 329,120 317,158 294,150 272,154 235,158 216,156 184,148 157,149 131,152 93,148 73,147 36,160 46,184 69,187 93,181 120,187 148,181 184,179 212,186 237,184 270,187 298,180 315,175 321,217 296,206 266,203 236,203 214,215 175,210 159,209 124,208 98,207 77,204 47,215 49,238 63,241 101,240 133,233 160,231 177,234 208,244 235,232 270,238 297,243 326,233 326,263 291,271 263,267 236,271 208,263 188,271 151,264 122,272 99,272 68,261 41,263 15,271 18,239 19,208 8,178 9,153 11,123 15,101 12,64 12,35 8,9 41,12" fill="none" class="s-accent" stroke-width="1.55" stroke-linejoin="round"/>
+            <g class="f-ink">
+            <circle cx="8" cy="9" r="2.9"/><circle cx="41" cy="12" r="2.9"/><circle cx="66" cy="10" r="2.9"/><circle cx="98" cy="12" r="2.9"/><circle cx="119" cy="20" r="2.9"/><circle cx="153" cy="21" r="2.9"/><circle cx="188" cy="15" r="2.9"/><circle cx="208" cy="13" r="2.9"/><circle cx="244" cy="20" r="2.9"/><circle cx="267" cy="14" r="2.9"/><circle cx="289" cy="13" r="2.9"/><circle cx="323" cy="15" r="2.9"/>
+            <circle cx="12" cy="35" r="2.9"/><circle cx="44" cy="35" r="2.9"/><circle cx="73" cy="46" r="2.9"/><circle cx="93" cy="42" r="2.9"/><circle cx="133" cy="40" r="2.9"/><circle cx="149" cy="40" r="2.9"/><circle cx="187" cy="38" r="2.9"/><circle cx="216" cy="42" r="2.9"/><circle cx="237" cy="47" r="2.9"/><circle cx="264" cy="40" r="2.9"/><circle cx="298" cy="35" r="2.9"/><circle cx="326" cy="41" r="2.9"/>
+            <circle cx="12" cy="64" r="2.9"/><circle cx="46" cy="68" r="2.9"/><circle cx="74" cy="71" r="2.9"/><circle cx="92" cy="66" r="2.9"/><circle cx="119" cy="72" r="2.9"/><circle cx="152" cy="77" r="2.9"/><circle cx="183" cy="72" r="2.9"/><circle cx="211" cy="72" r="2.9"/><circle cx="242" cy="68" r="2.9"/><circle cx="259" cy="66" r="2.9"/><circle cx="299" cy="72" r="2.9"/><circle cx="316" cy="69" r="2.9"/>
+            <circle cx="15" cy="101" r="2.9"/><circle cx="47" cy="102" r="2.9"/><circle cx="63" cy="102" r="2.9"/><circle cx="102" cy="94" r="2.9"/><circle cx="132" cy="96" r="2.9"/><circle cx="150" cy="94" r="2.9"/><circle cx="189" cy="99" r="2.9"/><circle cx="210" cy="93" r="2.9"/><circle cx="240" cy="102" r="2.9"/><circle cx="265" cy="104" r="2.9"/><circle cx="300" cy="94" r="2.9"/><circle cx="322" cy="103" r="2.9"/>
+            <circle cx="11" cy="123" r="2.9"/><circle cx="45" cy="127" r="2.9"/><circle cx="70" cy="131" r="2.9"/><circle cx="93" cy="129" r="2.9"/><circle cx="132" cy="130" r="2.9"/><circle cx="158" cy="125" r="2.9"/><circle cx="186" cy="128" r="2.9"/><circle cx="217" cy="127" r="2.9"/><circle cx="237" cy="131" r="2.9"/><circle cx="273" cy="130" r="2.9"/><circle cx="295" cy="133" r="2.9"/><circle cx="329" cy="120" r="2.9"/>
+            <circle cx="9" cy="153" r="2.9"/><circle cx="36" cy="160" r="2.9"/><circle cx="73" cy="147" r="2.9"/><circle cx="93" cy="148" r="2.9"/><circle cx="131" cy="152" r="2.9"/><circle cx="157" cy="149" r="2.9"/><circle cx="184" cy="148" r="2.9"/><circle cx="216" cy="156" r="2.9"/><circle cx="235" cy="158" r="2.9"/><circle cx="272" cy="154" r="2.9"/><circle cx="294" cy="150" r="2.9"/><circle cx="317" cy="158" r="2.9"/>
+            <circle cx="8" cy="178" r="2.9"/><circle cx="46" cy="184" r="2.9"/><circle cx="69" cy="187" r="2.9"/><circle cx="93" cy="181" r="2.9"/><circle cx="120" cy="187" r="2.9"/><circle cx="148" cy="181" r="2.9"/><circle cx="184" cy="179" r="2.9"/><circle cx="212" cy="186" r="2.9"/><circle cx="237" cy="184" r="2.9"/><circle cx="270" cy="187" r="2.9"/><circle cx="298" cy="180" r="2.9"/><circle cx="315" cy="175" r="2.9"/>
+            <circle cx="19" cy="208" r="2.9"/><circle cx="47" cy="215" r="2.9"/><circle cx="77" cy="204" r="2.9"/><circle cx="98" cy="207" r="2.9"/><circle cx="124" cy="208" r="2.9"/><circle cx="159" cy="209" r="2.9"/><circle cx="175" cy="210" r="2.9"/><circle cx="214" cy="215" r="2.9"/><circle cx="236" cy="203" r="2.9"/><circle cx="266" cy="203" r="2.9"/><circle cx="296" cy="206" r="2.9"/><circle cx="321" cy="217" r="2.9"/>
+            <circle cx="18" cy="239" r="2.9"/><circle cx="49" cy="238" r="2.9"/><circle cx="63" cy="241" r="2.9"/><circle cx="101" cy="240" r="2.9"/><circle cx="133" cy="233" r="2.9"/><circle cx="160" cy="231" r="2.9"/><circle cx="177" cy="234" r="2.9"/><circle cx="208" cy="244" r="2.9"/><circle cx="235" cy="232" r="2.9"/><circle cx="270" cy="238" r="2.9"/><circle cx="297" cy="243" r="2.9"/><circle cx="326" cy="233" r="2.9"/>
+            <circle cx="15" cy="271" r="2.9"/><circle cx="41" cy="263" r="2.9"/><circle cx="68" cy="261" r="2.9"/><circle cx="99" cy="272" r="2.9"/><circle cx="122" cy="272" r="2.9"/><circle cx="151" cy="264" r="2.9"/><circle cx="188" cy="271" r="2.9"/><circle cx="208" cy="263" r="2.9"/><circle cx="236" cy="271" r="2.9"/><circle cx="263" cy="267" r="2.9"/><circle cx="291" cy="271" r="2.9"/><circle cx="326" cy="263" r="2.9"/>
+            </g>
+            <circle cx="41" cy="12" r="5.8" class="f-amber s-paper" stroke-width="1.7"/>
+          </svg>
+          <figcaption>Illustration · 120 marks</figcaption>
+          </figure>
+          </div>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>0–2 min.</strong> The five-point checker could enumerate 24 routes. Here, even storing all pairwise distances as an array of 64-bit numbers would require 80 GB. The course’s small hosts have 8 GiB each. Give the room a minute to think before suggesting anything.</p>
+            <p>Ask for a defensible distance, a competing idea and a reason to trust the result on a fresh machine. A valid improvement is interesting even without proof of optimality. The illustration shows a much smaller plate and makes no performance claim.</p>
+            <p>One operator per team should check host access privately. With limited seats, combine groups into one two-host team. A single machine is useful for developing ideas, but it cannot supply the required replication.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="launch" data-slide tabindex="-1" aria-labelledby="launch-title">
+        <div class="frame">
+          <p class="eyebrow">02–05 min · Form a research team</p>
+          <h2 id="launch-title">Start two hosts of the same size.</h2>
+          <div class="terminal">
+            <span class="label">One laptop per team · Check the names first</span>
+            <pre><code>rhi host up --name lab --count 2 --size small --for 70m</code></pre>
+          </div>
+          <div class="pair strips">
+            <div><strong><code>lab-1</code></strong><p>One workspace for experiments.</p></div>
+            <div><strong><code>lab-2</code></strong><p>A second workspace with its own CPU and memory.</p></div>
+          </div>
+          <p class="band">Choose two competing methods. Decide how to divide the research between your agents.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>2–5 min.</strong> Teams can work in pairs or small groups. Use the same operator account for both hosts and keep the same two machines through the test. Give each a distinct name. Use a fresh prefix if lab-1 or lab-2 is taken.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, check names privately and confirm the model is serving. <button type="button" data-copy="check-free" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="check-free">rhi host ls
+rhi wait coursework --timeout 1</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>When the instructor opens launches, request one pair. <button type="button" data-copy="launch-two" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="launch-two">rhi host up --name lab --count 2 --size small --for 70m</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Privately check which names are ready. <button type="button" data-copy="see-hosts" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="see-hosts">rhi host ls</pre>
+            </div>
+            <p>The launch can partly succeed. Request only a missing host after checking the list. If the class lacks capacity, join another group. Every extra booking has a cost. End the demonstration pair before this stage.</p>
+            <div class="notes-prompt">
+              <p>From laptop terminal one, connect to the first machine. <button type="button" data-copy="enter-one" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="enter-one">rhi host ssh lab-1</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>From laptop terminal two, connect to the second. <button type="button" data-copy="enter-two" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="enter-two">rhi host ssh lab-2</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On each host, create a terminal for your research. <button type="button" data-copy="both-sessions" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="both-sessions">tmux new -s research</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>If using the course model, start Pi inside each session. <button type="button" data-copy="start-agent" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="start-agent">pi --model rhi/coursework</pre>
+            </div>
+            <p>For help with the pattern, revisit <a href="01-fleet.html#leave">disconnecting and returning</a>. A team can choose a local lead, independent agents, a critic or another arrangement.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="plate" data-slide tabindex="-1" aria-labelledby="plate-title">
+        <div class="frame">
+          <p class="eyebrow">The common input · Practice seed 3</p>
+          <h2 id="plate-title">Everyone measures the same plate.</h2>
+          <p class="say">Practice on seed 3. We’ll draw a new seed after you freeze both methods.</p>
+          <div class="terminal">
+            <span class="label">Python 3.12 · Mark IDs follow the order of the list</span>
+            <pre><code>import random
+def plate(seed):
+    cells = random.Random(seed).sample(range(100_000_000), 100_000)
+    return [(v % 10_000, v // 10_000) for v in cells]</code></pre>
+          </div>
+          <p class="band">Visit IDs <strong>0–99,999</strong> once each. Add all straight-line distances, including the return to the start.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>5–7 min.</strong> Each coordinate lies between 0 and 9,999 in grid units. A mark’s ID is its zero-based index in this list. The order matters. The first three points for seed 3 are (9071, 3193), (2916, 7954) and (5210, 7304). In another language, import coordinates generated by the same Python code.</p>
+            <div class="notes-prompt">
+              <p>Give the exact generator to the teams. Call plate(3) for development. <button type="button" data-copy="generate-plate" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="generate-plate">import random
+def plate(seed):
+    cells = random.Random(seed).sample(range(100_000_000), 100_000)
+    return [(v % 10_000, v // 10_000) for v in cells]</pre>
+            </div>
+            <p>The data are synthetic. At time zero of each timed run, the frozen method receives the test seed. Count generation and initialization inside the eight minutes. The team may use any local solver or implementation available on both machines.</p>
+            <p>The required output is one ordered list of integer IDs. Returning to the first mark is implicit. An independent checker must reject omissions, duplicate IDs, out-of-range values and late outputs, then recompute the full Euclidean length from the original coordinates without rounding individual edges.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="design" data-slide tabindex="-1" aria-labelledby="design-title">
+        <div class="frame">
+          <p class="eyebrow">07–30 min · Your decisions</p>
+          <h2 id="design-title">How will you use your agents?</h2>
+          <blockquote class="brief">You have two hosts, a practice plate and 23 minutes to commit to two contenders.</blockquote>
+          <ul class="stack">
+            <li><strong>Choose</strong><span>What different ideas deserve a trial? What would change your mind?</span></li>
+            <li><strong>Delegate</strong><span>Which decisions should an agent make on its own? When should it come back to you?</span></li>
+            <li><strong>Verify</strong><span>How will you catch a short tour that skipped a mark?</span></li>
+          </ul>
+          <p class="band">By minute 30, freeze both methods and their settings. Have both ready to run on each host.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p>Leave this slide up while teams work. Show <a href="#trial">the two trial rounds</a> briefly before starting the timer. Teams know the evidence they owe. Let them choose their strategy, tools, code and roles.</p>
+            <p>At minute 15, invite a team to show one result from an unattended agent. At minute 23, ask whether both methods have completed a practice run. Allow time to place the same frozen versions on both hosts and prepare separate result folders.</p>
+            <div class="notes-prompt">
+              <p>Optional prompt for a group that wants help starting. Let them choose which proposals to pursue. <button type="button" data-copy="planning" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="planning">Our inspection camera visits 100,000 distinct marks on a square plate and returns to the start. We want the shortest Euclidean round trip we can reproduce under an eight-minute wall-clock limit on each of two small Linux hosts. Before writing any code, propose two different research directions, what each agent should decide, what evidence would make you abandon an idea and how we can verify a tour independently. Wait for us to pick a plan.</pre>
+            </div>
+            <p>Use a recorded solver seed if the method is randomized. Save the exact command and settings for each candidate. Have an agent check a deliberately invalid route. Review code before running it elsewhere. For small text files, use the <a href="01-fleet.html#handoff">file handoff</a> we demonstrated.</p>
+            <p>The eight-minute clock applies to the actual route computation on one host. Use agents freely during research. During measurement run the frozen programs locally on the assigned hosts, with no outside computation, previous tours or shared search state.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="trial" data-slide tabindex="-1" aria-labelledby="trial-title">
+        <div class="frame">
+          <p class="eyebrow">30–48 min · Run both rounds</p>
+          <h2 id="trial-title">Swap the machines. Keep the methods fixed.</h2>
+          <div class="rounds" role="group" aria-label="Two simultaneous runs, then a crossover">
+            <span>Host</span><span>30–38 min · Round 1</span><span>40–48 min · Round 2</span>
+            <b>lab-1</b><strong class="method-a">Method A</strong><strong class="method-b">Method B</strong>
+            <b>lab-2</b><strong class="method-b">Method B</strong><strong class="method-a">Method A</strong>
+          </div>
+          <p class="say">Use the same plate throughout. Start each pair together. Give each method eight minutes alone on its host. Start fresh after the swap.</p>
+          <p class="band">Four eight-minute trials, two at a time. Does the first result hold up on the other host?</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>At minute 30</strong> reveal the same new seed to the room after both methods are frozen. Start the two trials together on the instructor’s signal. The two hosts provide simultaneous, separate machine budgets. Two terminal windows on one machine cannot test replication across hosts.</p>
+            <div class="notes-prompt">
+              <p>Instructor only. Generate a fresh integer seed once on your laptop. Read it aloud. <button type="button" data-copy="draw" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="draw">python3 -c 'from secrets import randbelow; print(1000 + randbelow(1000000000))'</pre>
+            </div>
+            <p>Keep the objective, input and each method’s settings identical. A method can use both CPUs of its assigned small host. Stop other compute jobs. Record host alias, method version, input and solver seeds, elapsed time, exit status, route and checked length. End a run at eight minutes. Count only complete tours produced by the deadline.</p>
+            <p>For a program called solve that accepts one seed and prints its route, the following is an example of a timed launch from a fresh result directory. Replace the program path and supply the announced seed. Keep separate folders for the two rounds.</p>
+            <div class="notes-prompt">
+              <p>Example only, on a host inside tmux. The value 3 is the practice seed. <button type="button" data-copy="timed" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="timed">seed=3
+time timeout 480s ./solve "$seed" &gt; tour.txt
+printf 'exit %s\n' "$?"</pre>
+            </div>
+            <p><strong>38–40 min.</strong> Preserve both outputs. Stop the old processes and swap methods. At minute 40 start on the same plate from empty working state. Do not warm-start from round one. While the solvers run, draft the argument you would make if your first winner lost on the other host.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="decision" data-slide tabindex="-1" aria-labelledby="decision-title">
+        <div class="frame">
+          <p class="eyebrow">48–56 min · Compare the evidence</p>
+          <h2 id="decision-title">Which method would you choose?</h2>
+          <p class="say">A method needs a valid, on-time tour on <strong>both</strong> hosts. Compare the longer tour from each pair. Lower is better.</p>
+          <div class="returns" id="measurements" role="group" aria-label="Tour lengths in grid units">
+            <span class="colhead">Method</span><span class="colhead">lab-1</span><span class="colhead">lab-2</span><span class="colhead">Longer tour</span>
+            <strong class="method accent">Method A</strong>
+            <label data-host="lab-1"><span class="visually-hidden">Method A on lab-1, grid units</span><input id="score-A-1" type="text" inputmode="decimal" value="2,284,100" autocomplete="off" disabled></label>
+            <label data-host="lab-2"><span class="visually-hidden">Method A on lab-2, grid units</span><input id="score-A-2" type="text" inputmode="decimal" value="2,315,200" autocomplete="off" disabled></label>
+            <output for="score-A-1 score-A-2" aria-label="Longer tour for A">2,315,200</output>
+            <strong class="method amber">Method B</strong>
+            <label data-host="lab-1"><span class="visually-hidden">Method B on lab-1, grid units</span><input id="score-B-1" type="text" inputmode="decimal" value="2,297,100" autocomplete="off" disabled></label>
+            <label data-host="lab-2"><span class="visually-hidden">Method B on lab-2, grid units</span><input id="score-B-2" type="text" inputmode="decimal" value="2,300,400" autocomplete="off" disabled></label>
+            <output for="score-B-1 score-B-2" aria-label="Longer tour for B">2,300,400</output>
+          </div>
+          <p class="readout" id="recommendation" role="status">Method B has the shorter worst tour. The gap is 14,800 grid units on this plate.</p>
+          <div class="result-actions">
+            <small id="result-source" data-example="true">Illustrative lengths</small>
+            <button type="button" id="clear-scores" disabled>Enter team results</button>
+            <button type="button" id="reset-scores" disabled>Reset example</button>
+          </div>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>48–56 min.</strong> First read just round one, A on lab-1 and B on lab-2. The illustrative data would send A into production. After the swap, A has a longer worst tour. Ask what the second host changed in the decision.</p>
+            <p>Choose Enter team results. Type only lengths verified by the team’s independent checker. The slide compares entered numbers. It has no access to the hosts and cannot certify a route or its runtime. Values remain in the open page only. Reset example restores the illustrative data.</p>
+            <p>Leave a failed, late or missing run blank and report it. If one method alone qualifies, it is the only one with two verified results. There is no complete numerical comparison. If neither qualifies, say so and explain which experiment you would repeat.</p>
+            <p>Two trials on one plate do not identify a causal machine effect or establish a universal winner. The swap gives evidence under two machine assignments and two time windows. A change could reflect timing, noise or randomness. Ask which uncertainty matters most to the team.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="report" data-slide tabindex="-1" aria-labelledby="report-title">
+        <div class="frame">
+          <p class="eyebrow">56–60 min · Defend your choice</p>
+          <h2 id="report-title">What did the second host change?</h2>
+          <div class="trio strips">
+            <div><strong>One decision</strong><p>Which method do you trust? Why?</p></div>
+            <div><strong>One surprise</strong><p>What did an agent uncover?</p></div>
+            <div><strong>One limit</strong><p>What could reverse your choice?</p></div>
+          </div>
+          <p class="band">Save the four trials, code and tours locally. End your study hosts.</p>
+          <div class="terminal">
+            <span class="label">Laptop · If both names are yours</span>
+            <pre><code>rhi host rm lab-1 lab-2
+rhi host ls</code></pre>
+          </div>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>56–60 min.</strong> Ask for two one-minute reports, including one where the first choice changed or a run failed. Have every team name a real investigation they would now leave running when they close their laptop.</p>
+            <p>Keep the four rows, frozen versions and evidence outside the hosts. Confirm the local files open. Save only reviewed public results, keeping private connection details out of shared work.</p>
+            <div class="notes-prompt">
+              <p>End only the team hosts you created. Substitute the actual names if they differ. <button type="button" data-copy="end-lab" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="end-lab">rhi host rm lab-1 lab-2</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Check privately until those names disappear. <button type="button" data-copy="verify-lab" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="verify-lab">rhi host ls</pre>
+            </div>
+            <p>If the course infrastructure was unavailable, discuss the illustrative table as a paper exercise. A local rehearsal can check a method, while the two-host evidence remains outstanding.</p>
+          </div>
+        </details>
+      </section>
+
+      <nav data-deck-nav hidden aria-label="Slide navigation">
+        <button type="button" data-prev>Previous</button>
+        <span data-slide-status role="status" aria-live="polite" aria-atomic="true">Slide 1 of 7</span>
+        <button type="button" data-next>Next</button>
+        <span class="muted">← / → · PageUp / PageDown · Space · Home / End</span>
+      </nav>
+    </main>
+    <footer><a href="01-fleet.html#patterns">Research patterns</a> &nbsp;·&nbsp; <a href="01-fleet.html#leave">tmux refresher</a></footer>
+  </div>
+  <!-- shared-script:begin -->
+  <script>/* Classic script; each enhancement is optional and scoped to its own root. */
+(function () {
+  'use strict';
+
+  function enhanceDisclosurePrint() {
+    var snapshot = null;
+    function openForPrint() {
+      if (snapshot) return;
+      snapshot = Array.from(document.querySelectorAll('details')).map(function (details) {
+        return { element: details, open: details.open, name: details.getAttribute('name') };
+      });
+      // Named disclosure groups allow only one open member; suspend that grouping.
+      snapshot.forEach(function (item) { item.element.removeAttribute('name'); });
+      snapshot.forEach(function (item) { item.element.open = true; });
+    }
+    function restore() {
+      if (!snapshot) return;
+      snapshot.forEach(function (item) { item.element.open = false; });
+      snapshot.forEach(function (item) {
+        if (item.name !== null) item.element.setAttribute('name', item.name);
+        item.element.open = item.open;
+      });
+      snapshot = null;
+    }
+    var print = window.matchMedia('print');
+    window.addEventListener('beforeprint', openForPrint);
+    window.addEventListener('afterprint', restore);
+    print.addEventListener('change', function () {
+      if (print.matches) openForPrint();
+      else restore();
+    });
+    if (print.matches) openForPrint();
+  }
+
+  function enhanceDeck(deck) {
+    var slides = Array.from(deck.querySelectorAll('[data-slide]'));
+    var nav = deck.querySelector('[data-deck-nav]');
+    if (!slides.length || !nav) return;
+    var previous = nav.querySelector('[data-prev]');
+    var next = nav.querySelector('[data-next]');
+    var status = nav.querySelector('[data-slide-status]');
+    if (!previous || !next || !status) return;
+    var wide = window.matchMedia('(min-width: 800px) and (min-height: 600px)');
+    var print = window.matchMedia('print');
+    var printing = false;
+    var current = 0;
+
+    function hashIndex() {
+      var id;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); }
+      catch (_) { return -1; }
+      if (!id) return 0;
+      var target = document.getElementById(id);
+      return target ? slides.indexOf(target.closest('[data-slide]')) : -1;
+    }
+
+    function render() {
+      var paged = wide.matches && !print.matches && !printing;
+      var focused = document.activeElement;
+      var hidingFocus = paged && slides.some(function (slide, index) {
+        return index !== current && slide.contains(focused);
+      });
+      var hidingNavFocus = !paged && nav.contains(focused);
+      document.documentElement.toggleAttribute('data-deck-paged', paged);
+      slides.forEach(function (slide, index) {
+        var inactive = paged && index !== current;
+        slide.hidden = inactive;
+        slide.toggleAttribute('inert', inactive);
+        slide.tabIndex = paged && !inactive ? 0 : -1;
+      });
+      nav.hidden = !paged;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      status.textContent = 'Slide ' + (current + 1) + ' of ' + slides.length;
+      if (hidingFocus || hidingNavFocus) slides[current].focus({ preventScroll: true });
+      else if ((focused === previous && previous.disabled) || (focused === next && next.disabled)) {
+        var fallback = focused === previous ? next : previous;
+        (fallback.disabled ? slides[current] : fallback).focus({ preventScroll: true });
+      }
+    }
+
+    function go(index) {
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      if (index === current) return;
+      current = index;
+      // pushState preserves Back/Forward without scrolling the page to the hash.
+      try { window.history.pushState(null, '', '#' + encodeURIComponent(slides[current].id)); }
+      catch (_) { window.location.hash = slides[current].id; }
+      render();
+    }
+
+    function readLocation() {
+      var index = hashIndex();
+      if (index >= 0) current = index;
+      render();
+      if (index >= 0 && window.location.hash) {
+        var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (target && target !== slides[current]) target.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    previous.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    document.addEventListener('keydown', function (event) {
+      if (nav.hidden || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      var target = event.target;
+      if (target instanceof Element && (target.isContentEditable || target.closest('input, textarea, select, button, a, summary, pre, [role="region"], [tabindex]:not([data-slide]):not([data-deck]), [contenteditable], [role="button"], [role="slider"], [role="radio"], [role="tab"], [role="textbox"], [role="combobox"], [role="listbox"], [role="spinbutton"], audio, video'))) return;
+      var index;
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') index = current - 1;
+      else if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') index = current + 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = slides.length - 1;
+      else return;
+      event.preventDefault();
+      go(index);
+    });
+    window.addEventListener('hashchange', readLocation);
+    window.addEventListener('popstate', readLocation);
+    wide.addEventListener('change', render);
+    print.addEventListener('change', render);
+    window.addEventListener('beforeprint', function () { printing = true; render(); });
+    window.addEventListener('afterprint', function () { printing = false; render(); });
+    deck.setAttribute('data-enhanced', '');
+    readLocation();
+  }
+
+  function enhanceLab(lab) {
+    var slider = lab.querySelector('[data-budget]');
+    var output = lab.querySelector('[data-budget-output]');
+    var used = lab.querySelector('[data-budget-used]');
+    var remaining = lab.querySelector('[data-budget-remaining]');
+    var meter = lab.querySelector('[data-budget-meter]');
+    var reset = lab.querySelector('[data-reset]');
+    if (!slider || !output || !used || !remaining || !meter || !reset) return;
+    var total = Number(lab.getAttribute('data-budget-total'));
+    var fixed = Number(lab.getAttribute('data-budget-fixed'));
+    if (!Number.isFinite(total) || !Number.isFinite(fixed) || total <= 0 || fixed < 0 || Number(slider.max) + fixed > total) return;
+    function update() {
+      var context = Number(slider.value);
+      var consumed = fixed + context;
+      output.textContent = String(context);
+      used.textContent = String(consumed);
+      remaining.textContent = String(total - consumed);
+      meter.value = consumed;
+      meter.textContent = consumed + ' of ' + total + ' tokens used';
+      slider.setAttribute('aria-valuetext', context + ' context tokens; ' + (total - consumed) + ' tokens remaining');
+    }
+    slider.addEventListener('input', update);
+    reset.addEventListener('click', function () { slider.value = slider.defaultValue; update(); });
+    update();
+    slider.disabled = false;
+    reset.disabled = false;
+  }
+
+  function labelText(input) {
+    return Array.from(input.labels || []).map(function (label) { return label.textContent.trim(); }).join(' ');
+  }
+
+  // Predict and reveal: choose, lock in, then reveal as a separate action, or reset.
+  function enhancePredict(root) {
+    var questions = Array.from(root.querySelectorAll('[data-predict-question]'));
+    var lock = root.querySelector('button[data-predict-lock]');
+    var reveal = root.querySelector('button[data-predict-reveal]');
+    var reset = root.querySelector('button[data-predict-reset]');
+    var status = root.querySelector('[data-predict-status]');
+    if (!questions.length || !lock || !reveal || !reset || !status) return;
+    var parts = questions.map(function (question) {
+      return {
+        radios: Array.from(question.querySelectorAll('input[type="radio"]')),
+        answer: question.querySelector('[data-predict-answer]'),
+        result: question.querySelector('[data-predict-result]'),
+      };
+    });
+    if (parts.some(function (part) {
+      return part.radios.length < 2 || !part.answer || !part.result ||
+        part.radios.filter(function (radio) { return radio.hasAttribute('data-correct'); }).length !== 1;
+    })) return;
+    var locked = false;
+    var revealed = false;
+    var noun = questions.length === 1 ? 'an answer' : 'an answer for every question';
+
+    function chosen(part) {
+      return part.radios.filter(function (radio) { return radio.checked; })[0] || null;
+    }
+    function render() {
+      var complete = parts.every(chosen);
+      parts.forEach(function (part) {
+        part.radios.forEach(function (radio) { radio.disabled = locked; });
+        part.answer.hidden = !revealed;
+        if (!revealed) part.result.textContent = '';
+        else {
+          var correct = part.radios.filter(function (radio) { return radio.hasAttribute('data-correct'); })[0];
+          part.result.textContent = chosen(part) === correct ? 'Correct.' : 'Not quite. The answer is ' + labelText(correct) + '.';
+        }
+      });
+      lock.disabled = locked || !complete;
+      reveal.disabled = !locked || revealed;
+      reset.disabled = false;
+      if (revealed) {
+        var score = parts.filter(function (part) { return chosen(part) && chosen(part).hasAttribute('data-correct'); }).length;
+        status.textContent = 'Revealed: ' + score + ' of ' + parts.length + ' correct.';
+      } else if (locked) status.textContent = 'Locked in. Reveal when everyone has locked in.';
+      else status.textContent = complete ? 'Ready to lock in.' : 'Choose ' + noun + ', then lock in.';
+    }
+
+    root.addEventListener('change', function (event) {
+      if (event.target instanceof HTMLInputElement && event.target.type === 'radio') render();
+    });
+    lock.addEventListener('click', function () {
+      if (!parts.every(chosen)) return;
+      var hadFocus = document.activeElement === lock;
+      locked = true;
+      render();
+      if (hadFocus) reveal.focus();
+    });
+    reveal.addEventListener('click', function () {
+      if (!locked) return;
+      var hadFocus = document.activeElement === reveal;
+      revealed = true;
+      render();
+      if (hadFocus) reset.focus();
+    });
+    reset.addEventListener('click', function () {
+      locked = false;
+      revealed = false;
+      parts.forEach(function (part) { part.radios.forEach(function (radio) { radio.checked = false; }); });
+      render();
+      parts[0].radios[0].focus();
+    });
+    render();
+  }
+
+  // Probability bars: authored labels and values, an SVG bar per row once enhanced.
+  function enhanceProbChart(chart) {
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function renderRow(row) {
+      var label = row.querySelector('[data-prob-label]');
+      var value = row.querySelector('[data-prob-value]');
+      if (!label || !value) return;
+      var raw = row.getAttribute('data-value');
+      var number = raw === null || raw.trim() === '' ? NaN : Number(raw);
+      var valid = Number.isFinite(number) && number >= 0 && number <= 1;
+      var highlighted = row.hasAttribute('data-highlight');
+      var svg = row.querySelector('svg.prob-bar');
+      var flag = label.querySelector('[data-prob-flag]');
+      if (highlighted && !flag) {
+        flag = document.createElement('span');
+        flag.className = 'visually-hidden';
+        flag.setAttribute('data-prob-flag', '');
+        flag.textContent = ' (highlighted)';
+        label.appendChild(flag);
+      } else if (!highlighted && flag) flag.remove();
+      if (!valid) {
+        if (svg) svg.remove();
+        value.textContent = 'n/a';
+        return;
+      }
+      if (!svg) {
+        svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'prob-bar');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        ['track', 'bar'].forEach(function () {
+          var rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('height', '100%');
+          svg.appendChild(rect);
+        });
+        row.insertBefore(svg, value);
+      }
+      var rects = svg.querySelectorAll('rect');
+      rects[0].setAttribute('class', 'f-faint');
+      rects[0].setAttribute('width', '100%');
+      rects[1].setAttribute('class', highlighted ? 'f-accent' : 'f-muted');
+      rects[1].setAttribute('width', number * 100 + '%');
+      value.textContent = (number * 100).toFixed(1) + '%';
+    }
+    chart.querySelectorAll('[data-prob-row]').forEach(renderRow);
+    new MutationObserver(function (records) {
+      var rows = [];
+      records.forEach(function (record) {
+        if (record.target.matches('[data-prob-row]') && rows.indexOf(record.target) < 0) rows.push(record.target);
+      });
+      rows.forEach(renderRow);
+    }).observe(chart, { subtree: true, attributes: true, attributeFilter: ['data-value', 'data-highlight'] });
+  }
+
+  // Labelled slider whose readout comes from window.CursusFormulas[name](value, root).
+  function enhanceFormula(root) {
+    var input = root.querySelector('input[type="range"][data-formula-input]');
+    var output = root.querySelector('output[data-formula-output]');
+    var reset = root.querySelector('button[data-formula-reset]');
+    var formulas = window.CursusFormulas;
+    var formula = formulas && Object.prototype.hasOwnProperty.call(formulas, root.getAttribute('data-formula'))
+      ? formulas[root.getAttribute('data-formula')] : null;
+    if (!input || !output || !reset || typeof formula !== 'function') return;
+    function update() {
+      var text = String(formula(Number(input.value), root)).trim();
+      output.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    }
+    input.addEventListener('input', update);
+    reset.addEventListener('click', function () { input.value = input.defaultValue; update(); });
+    update();
+    input.disabled = false;
+    reset.disabled = false;
+  }
+
+  // Step-through controller; arrow keys act only on the focused stage itself.
+  function enhanceStepper(root) {
+    var stage = root.querySelector('[data-step-stage]');
+    var controls = root.querySelector('[data-step-controls]');
+    if (!stage || !controls) return;
+    var steps = Array.from(stage.querySelectorAll('[data-step]'));
+    var previous = controls.querySelector('button[data-step-prev]');
+    var next = controls.querySelector('button[data-step-next]');
+    var reset = controls.querySelector('button[data-step-reset]');
+    var status = controls.querySelector('[data-step-status]');
+    if (!steps.length || !previous || !next || !reset || !status) return;
+    var current = 0;
+
+    function render() {
+      var focused = document.activeElement;
+      steps.forEach(function (step, index) { step.hidden = index !== current; });
+      previous.disabled = current === 0;
+      next.disabled = current === steps.length - 1;
+      status.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+      root.setAttribute('data-step-current', String(current));
+      if ((focused === previous && previous.disabled) || (focused === next && next.disabled) ||
+          steps.some(function (step) { return step.hidden && step.contains(focused); })) stage.focus();
+    }
+    function go(index) {
+      index = Math.max(0, Math.min(steps.length - 1, index));
+      if (index === current) return;
+      current = index;
+      render();
+      root.dispatchEvent(new CustomEvent('cursus:step', { bubbles: true, detail: { index: current } }));
+    }
+
+    previous.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    reset.addEventListener('click', function () { go(0); });
+    stage.addEventListener('keydown', function (event) {
+      if (event.target !== stage || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      var index;
+      if (event.key === 'ArrowLeft') index = current - 1;
+      else if (event.key === 'ArrowRight') index = current + 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = steps.length - 1;
+      else return;
+      event.preventDefault();
+      go(index);
+    });
+    controls.hidden = false;
+    render();
+  }
+
+  function init() {
+    enhanceDisclosurePrint();
+    document.querySelectorAll('[data-deck]').forEach(enhanceDeck);
+    document.querySelectorAll('[data-lab]').forEach(enhanceLab);
+    document.querySelectorAll('[data-predict]').forEach(enhancePredict);
+    document.querySelectorAll('[data-prob-chart]').forEach(enhanceProbChart);
+    document.querySelectorAll('[data-formula]').forEach(enhanceFormula);
+    document.querySelectorAll('[data-stepper]').forEach(enhanceStepper);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+  <!-- shared-script:end -->
+  <script>/* Page-specific: copy each launch command and prompt from the notes. */
+(function () {
+  'use strict';
+  Array.from(document.querySelectorAll('[data-copy]')).forEach(function (button) {
+    var source = document.getElementById(button.getAttribute('data-copy'));
+    var status = button.parentNode.querySelector('[data-copy-status]');
+    var slide = button.closest('[data-slide]');
+    if (!source || !status) return;
+    // Where the browser refuses the clipboard, select the text so Ctrl+C copies it.
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(source);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C to copy';
+    }
+    function copied() {
+      button.textContent = 'Copied';
+      status.textContent = 'Copied ' + (button.getAttribute('data-copy-what') || 'the text');
+    }
+    button.addEventListener('click', function (event) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(source.textContent).then(copied, select);
+      else select();
+      // After a pointer press, focus goes back to the slide so a clicker or the arrow keys still turn slides.
+      if (event.detail > 0 && slide) slide.focus({ preventScroll: true });
+    });
+    button.hidden = false;
+  });
+})();
+</script>
+  <script>
+  // Enter only independently checked tour lengths. Blanks and failures are never scored as zero.
+  (function () {
+    const grid = document.getElementById('measurements');
+    const inputs = Array.from(grid.querySelectorAll('input'));
+    const out = Array.from(grid.querySelectorAll('output'));
+    const source = document.getElementById('result-source');
+    const summary = document.getElementById('recommendation');
+    const fmt = new Intl.NumberFormat('en', { maximumFractionDigits: 3 });
+    function update() {
+      const lengths = inputs.map(el => {
+        const text = el.value.trim();
+        return /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?$/.test(text) ? Number(text.replaceAll(',', '')) : NaN;
+      });
+      const valid = value => Number.isFinite(value) && value > 0;
+      const scores = [0,2].map((index, i) => {
+        const row = lengths.slice(index, index + 2);
+        const score = row.every(valid) ? Math.max(...row) : NaN;
+        out[i].textContent = valid(score) ? fmt.format(score) : 'Open';
+        return score;
+      });
+      inputs.forEach((el, i) => el.setAttribute('aria-invalid', String(Boolean(el.value.trim()) && !valid(lengths[i]))));
+      if (!scores.every(valid)) {
+        summary.textContent = 'Comparison open. Enter four verified positive lengths. Leave a missing or invalid run blank.';
+      } else if (scores[0] === scores[1]) {
+        summary.textContent = 'Tie on the longer tour. Both methods have the same score on this plate.';
+      } else {
+        const winner = scores[0] < scores[1] ? 'A' : 'B';
+        summary.textContent = 'Method ' + winner + ' has the shorter worst tour. The gap is ' +
+          fmt.format(Math.abs(scores[0] - scores[1])) + ' grid units on this plate.';
+      }
+    }
+    function clear() {
+      inputs.forEach(el => { el.value = ''; });
+      source.textContent = 'Your verified lengths';
+      update();
+    }
+    inputs.forEach(el => {
+      el.disabled = false;
+      el.addEventListener('input', () => {
+        // Editing an example replaces all its other values, so examples never mix with a team result.
+        if (source.dataset.example === 'true') {
+          inputs.filter(other => other !== el).forEach(other => { other.value = ''; });
+          source.dataset.example = 'false';
+        }
+        source.textContent = 'Your verified lengths';
+        update();
+      });
+    });
+    document.getElementById('clear-scores').addEventListener('click', () => {
+      source.dataset.example = 'false';
+      clear();
+      inputs[0].focus();
+    });
+    document.getElementById('reset-scores').addEventListener('click', () => {
+      inputs.forEach(el => { el.value = el.defaultValue; });
+      source.dataset.example = 'true';
+      source.textContent = 'Illustrative lengths';
+      update();
+    });
+    document.querySelectorAll('.result-actions button').forEach(button => { button.disabled = false; });
+    update();
+  })();
+  </script>
+</body>
+</html>
