@@ -7,6 +7,8 @@ or open the teaching material directly.
 - [Session 01 · Fundamentals](sessions/01-fundamentals/index.html)
 - [Session 02 · Inside an agent harness](sessions/02-agent-harness/cursus/01-harness.html), then
   [Build a research harness](sessions/02-agent-harness/cursus/02-research-harness.html)
+- [Session 03 · A research fleet](sessions/03-research-fleet/cursus/01-fleet.html), then
+  [The eight-minute trial](sessions/03-research-fleet/cursus/02-referee.html)
 
 Working conventions for this repo (branching, merging, enforcement) are in
 [`AGENTS.md`](AGENTS.md) — read by every coding agent and by humans alike.

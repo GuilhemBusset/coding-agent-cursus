@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en" data-page-kind="deck" data-design-system="cursus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A research fleet</title>
+  <!-- shared-style:begin -->
+  <style>/* Shared editorial primitives. Keep content readable before enhancement. */
+:root {
+  color-scheme: dark;
+  --paper: #0A1013;
+  --sheet: #111B1F;
+  --ink: #E3ECE7;
+  --secondary: #A3B3AD;
+  --muted: #8FA39B;
+  --rule: #2B3B3F;
+  --faint: #18252A;
+  --accent: #3EC3A9;
+  --accent-soft: #153B35;
+  --amber: #E4A94A;
+  --amber-soft: #3D2F17;
+  --red: #F07A70;
+  --red-soft: #3F1F1C;
+  --on: #0A1013;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --space: clamp(1rem, 3vw, 2rem);
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.65 var(--sans); }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+::selection { background: var(--accent); color: var(--paper); }
+.skip-link { position: absolute; top: .5rem; left: 1rem; padding: .5rem 1rem; background: var(--sheet); z-index: 10; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.shell { width: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: var(--space); }
+.masthead { border-bottom: 1px solid var(--rule); padding-block: var(--space); margin-bottom: var(--space); }
+.eyebrow, .label { color: var(--accent); font: 600 .8125rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); max-width: 20ch; margin: .5rem 0 1rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); margin-block: 0 1rem; }
+h3 { font-size: 1.25rem; margin-block: 0 .75rem; }
+p, ul, ol, pre, table, details { margin-block: 0 1.25rem; }
+li + li { margin-top: .5rem; }
+.lede { font-size: clamp(1.125rem, 2vw, 1.4rem); color: var(--secondary); max-width: 60ch; }
+.prose { max-width: 72ch; }
+.prose > section { margin-block: 2.5rem; }
+.muted, .source { color: var(--muted); }
+.source { font-size: .875rem; margin-top: 1.5rem; }
+.accent { color: var(--accent); }
+.amber { color: var(--amber); }
+.warning { color: var(--red); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space); }
+.grid > * { min-width: 0; }
+.process-figure { margin: 1.5rem 0; }
+.process-figure figcaption { color: var(--secondary); margin-bottom: 1rem; }
+.process { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.process > li { position: relative; flex: 1 1 13rem; display: flex; flex-direction: column; justify-content: center; gap: .5rem; min-width: 0; margin: 0; padding: 1.25rem .5rem 1.25rem 2rem; border-block: 1px solid var(--rule); }
+.process > li + li::before { content: "→"; position: absolute; left: .125rem; top: 50%; transform: translateY(-50%); color: var(--muted); font: 1.5rem var(--mono); }
+.process strong, .process-value { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; overflow-wrap: anywhere; }
+.process .metric { font-size: 3rem; margin: 0; }
+.process > li > span:last-child:not(.label) { color: var(--secondary); }
+@media (max-width: 599px) {
+  .process { flex-direction: column; gap: 2rem; }
+  .process > li { flex-basis: auto; padding-inline: .5rem; }
+  .process > li + li::before { content: "↓"; left: 50%; top: -1.75rem; transform: translateX(-50%); }
+}
+.panel { background: var(--sheet); border-top: 2px solid var(--rule); padding: var(--space); }
+.callout { border-left: 3px solid var(--accent); padding: .75rem 1.25rem; background: var(--sheet); margin-block: 1.5rem; }
+.callout > :last-child, .panel > :last-child { margin-bottom: 0; }
+code, pre, output, .metric { font-family: var(--mono); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+pre { padding: 1.25rem; background: var(--sheet); border: 1px solid var(--rule); overflow-x: auto; line-height: 1.6; }
+pre code { overflow-wrap: normal; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 1.25rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; color: var(--secondary); padding-bottom: .75rem; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 650; }
+td code { overflow-wrap: normal; }
+details { border-block: 1px solid var(--rule); padding: 1rem 0; }
+summary { cursor: pointer; font-weight: 650; min-height: 44px; padding-block: .5rem; }
+details[open] summary { margin-bottom: 1rem; }
+button, input, select, textarea { font: inherit; }
+select, textarea, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) { max-width: 100%; min-height: 44px; padding: .5rem .75rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--muted); border-radius: .2rem; }
+textarea { width: 100%; min-height: 7rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+button { min-height: 44px; min-width: 44px; padding: .5rem 1rem; border: 1px solid var(--muted); border-radius: .2rem; color: var(--ink); background: var(--sheet); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:disabled { color: var(--muted); cursor: default; border-color: var(--rule); }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+label { display: block; font-weight: 650; margin-bottom: .5rem; }
+.metric { font-size: clamp(1.75rem, 4vw, 3rem); font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: .5rem; }
+dl { margin: 0; }
+dd { margin-inline: 0; }
+meter, .meter { width: 100%; height: 1rem; }
+meter::-webkit-meter-bar { background: var(--faint); border: 1px solid var(--rule); border-radius: 0; }
+meter::-webkit-meter-optimum-value { background: var(--accent); }
+meter::-webkit-meter-suboptimum-value { background: var(--amber); }
+meter::-webkit-meter-even-less-good-value { background: var(--red); }
+meter::-moz-meter-bar { background: var(--accent); }
+meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--amber); }
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--red); }
+svg { display: block; max-width: 100%; height: auto; }
+svg text { fill: var(--ink); font-family: var(--sans); }
+svg .mono { font-family: var(--mono); }
+svg line { stroke: var(--rule); }
+.f-ink { fill: var(--ink); } .f-secondary { fill: var(--secondary); } .f-muted { fill: var(--muted); }
+.f-paper { fill: var(--paper); } .f-sheet { fill: var(--sheet); } .f-rule { fill: var(--rule); } .f-faint { fill: var(--faint); }
+.f-accent { fill: var(--accent); } .f-accent-soft { fill: var(--accent-soft); }
+.f-amber { fill: var(--amber); } .f-amber-soft { fill: var(--amber-soft); }
+.f-red { fill: var(--red); } .f-red-soft { fill: var(--red-soft); } .f-on { fill: var(--on); } .f-none { fill: none; }
+.s-ink { stroke: var(--ink); } .s-secondary { stroke: var(--secondary); } .s-muted { stroke: var(--muted); }
+.s-rule { stroke: var(--rule); } .s-accent { stroke: var(--accent); } .s-amber { stroke: var(--amber); }
+.s-red { stroke: var(--red); } .s-sheet { stroke: var(--sheet); } .s-none { stroke: none; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1rem; color: var(--muted); font-size: .875rem; }
+[data-slide] { padding: var(--space); background: var(--sheet); border-top: 2px solid var(--rule); margin-block: 0 1.5rem; scroll-margin-top: 1rem; }
+[data-slide] .panel, [data-slide] pre { background: var(--paper); }
+[data-slide] > :last-child { margin-bottom: 0; }
+[data-deck-nav] { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .5rem; }
+[data-slide-status] { color: var(--secondary); font: .875rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+@media screen and (min-width: 800px) and (min-height: 600px) {
+  [data-deck-paged] .shell { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .75rem; padding-block: .75rem; }
+  [data-deck-paged] .masthead { margin: 0; padding: 0 0 .5rem; }
+  [data-deck-paged] .masthead .eyebrow { margin-bottom: .25rem; }
+  [data-deck-paged] .masthead h1 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2rem); margin: 0 0 .25rem; }
+  [data-deck-paged] .masthead .lede { max-width: none; font-size: 1rem; margin: 0; }
+  [data-deck-paged] [data-deck] { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .5rem; }
+  [data-deck-paged] [data-slide] { grid-area: 1 / 1; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0; padding: 1.25rem 1.5rem; }
+  [data-deck-paged] [data-slide] { display: flex; flex-direction: column; justify-content: safe center; }
+  /* Keep intrinsic content height so dense slides scroll from their first line. */
+  [data-deck-paged] [data-slide] > * { flex-shrink: 0; }
+  [data-deck-paged] [data-slide] h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+  [data-deck-paged] [data-slide] > .eyebrow { margin-bottom: .75rem; }
+  [data-deck-paged] [data-slide] > .callout { margin-block: .5rem; padding-block: .5rem; }
+  [data-deck-paged] [data-deck-nav] { grid-area: 2 / 1; }
+  [data-deck-paged] footer { margin: 0; padding-top: .5rem; }
+  [data-deck-paged] .process-figure { margin-block: .5rem; }
+  [data-deck-paged] .process-figure figcaption { margin-bottom: .5rem; }
+  [data-deck-paged] .process { margin-bottom: .5rem; }
+  [data-deck-paged] .process > li { padding-block: .5rem; }
+  [data-deck-paged] .process strong, [data-deck-paged] .process-value { font-size: clamp(1.35rem, 2.4vw, 1.95rem); }
+  [data-deck-paged] .process > li > span:last-child:not(.label) { font-size: 1.125rem; }
+  [data-deck-paged] .process .metric { font-size: 2.25rem; }
+}
+/* components:begin */
+/* Shared interaction components; contracts in GUIDE.md, Interaction components. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+[data-predict], [data-formula], [data-stepper] { margin-block: 1.5rem; }
+[data-predict-question] { margin: 0 0 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: .2rem; min-width: 0; }
+[data-predict-question] legend { font-weight: 650; padding-inline: .25rem; }
+[data-predict-question] .choice { display: flex; align-items: center; gap: .75rem; margin: 0; }
+[data-predict-question] .choice + .choice { margin-top: .25rem; }
+[data-predict-question] .choice label { flex: 1 1 auto; min-width: 0; margin: 0; padding-block: .5rem; font-weight: 400; cursor: pointer; }
+[data-predict] input[type="radio"] { flex: none; width: 44px; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+[data-predict] input[type="radio"]:disabled, [data-predict] input[type="radio"]:disabled + label { cursor: default; }
+[data-predict-result] { margin: 1rem 0 .5rem; color: var(--ink); font-weight: 650; }
+[data-predict-result]:empty { display: none; }
+[data-predict-answer] { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--paper); }
+[data-predict-answer] > :last-child { margin-bottom: 0; }
+.predict-actions, .formula-row, [data-step-controls] { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+[data-predict-status], [data-step-status] { margin: .75rem 0 0; color: var(--ink); font: .875rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+figure:has(> [data-prob-chart]) { margin-inline: 0; }
+figure:has(> [data-prob-chart]) > figcaption { color: var(--secondary); margin-bottom: 1rem; }
+[data-prob-chart] { list-style: none; padding: 0; margin: 0 0 1rem; }
+[data-prob-row] { display: grid; grid-template-columns: clamp(4.5rem, 25%, 9rem) minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; }
+[data-prob-row] + [data-prob-row] { margin-top: .5rem; }
+[data-prob-label] { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+[data-prob-row][data-highlight] [data-prob-label] { font-weight: 700; }
+[data-prob-value] { grid-column: 3; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.prob-bar { grid-column: 2; width: 100%; height: 1rem; overflow: visible; }
+[data-formula] output { display: block; margin-block: .5rem 1rem; color: var(--ink); overflow-wrap: anywhere; }
+[data-step-stage] { padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: .2rem; min-height: 44px; }
+[data-step-stage] > [data-step] > :last-child { margin-bottom: 0; }
+[data-step-stage] > [data-step] + [data-step] { margin-top: 1.25rem; }
+[data-step-controls] { margin-top: .75rem; }
+[data-step-controls] [data-step-status] { margin: 0; }
+@media print {
+  [data-predict-answer][hidden], [data-stepper] [data-step][hidden] { display: block !important; }
+  .predict-actions, [data-predict-status], [data-step-controls], [data-formula-reset] { display: none !important; }
+}
+/* components:end */
+@media (prefers-reduced-motion: no-preference) {
+  button, a { transition: color .15s ease, border-color .15s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  :root { color-scheme: light; --paper: #fff; --sheet: #fff; --ink: #14212B; --secondary: #34443D; --muted: #46584F; --rule: #BBC8C0; --faint: #E4EAE5; --accent: #086553; --accent-soft: #D2EAE2; --amber: #80510C; --amber-soft: #F3E4C6; --red: #A32922; --red-soft: #F6DAD5; --on: #fff; }
+  body { font-size: 11pt; }
+  .shell { width: 100%; padding: 0; }
+  .skip-link, [data-deck-nav], .lab-controls { display: none !important; }
+  [data-slide][hidden], [data-slide] { display: block !important; min-height: 0 !important; break-before: page; margin: 0; }
+  [data-slide]:first-of-type { break-before: auto; }
+  h1, h2, h3, summary { break-after: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { overflow-wrap: anywhere; }
+  .table-wrap { overflow: visible; }
+  tr, .callout, .panel { break-inside: avoid; }
+  /* Modern browsers expose closed disclosure content without JavaScript. */
+  details::details-content { display: block; content-visibility: visible; height: auto; }
+  details > :not(summary) { display: block !important; }
+  a { color: inherit; }
+}
+</style>
+  <!-- shared-style:end -->
+  <style>
+/* Session 03 · Each slide keeps its talk track and commands in the disclosure. */
+.frame { margin-block: auto; min-width: 0; }
+.frame > :last-child { margin-bottom: 0; }
+.frame .eyebrow { margin-bottom: .65rem; }
+.frame h2 { margin-bottom: 1.2rem; }
+[data-slide] .frame .opening { max-width: 21ch; font-size: clamp(2.5rem,5vw,4.6rem); line-height: 1.045; letter-spacing: -.05em; }
+.say { font-size: clamp(1.13rem,1.76vw,1.45rem); color: var(--secondary); line-height: 1.42; max-width: 72ch; }
+.say strong, .band strong { color: var(--ink); }
+.band { margin-top: 1.2rem; padding: .62rem 1rem; border-left: 4px solid var(--accent); background: var(--paper); color: var(--secondary); font-size: 1.14rem; line-height: 1.45; }
+.band.caution { border-color: var(--amber); }
+.cite { margin: 1rem 0 0; padding-top: .55rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); line-height:1.45; }
+.pair, .trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; }
+.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair > *, .trio > * { min-width: 0; }
+.strips > * { border-top: 2px solid var(--rule); padding: .88rem 0; }
+.strips strong { display: block; font-size: clamp(1.23rem,1.88vw,1.58rem); line-height: 1.2; margin-bottom: .45rem; }
+.strips p { color: var(--secondary); margin: 0; font-size: 1.15rem; line-height: 1.48; }
+.frame pre { font-size: clamp(1rem, 1.56vw, 1.25rem); padding: .88rem 1.12rem; margin-bottom: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.frame pre code { font-size: inherit; }
+.frame figure { margin: 1rem 0; }
+.frame figcaption { color: var(--secondary); margin-top: .52rem; font-size: 1rem; line-height:1.4; }
+.frame .metric { font-size: clamp(2.25rem, 4vw, 3.6rem); font-weight: 650; }
+.frame h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+.frame .stack { list-style: none; margin: 0; padding: 0; }
+.stack li { display:grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: .3rem 1.5rem; border-top: 1px solid var(--rule); margin: 0; padding: .8rem 0; font-size: clamp(1.05rem,1.6vw,1.25rem); line-height: 1.38; }
+.stack li > span { color: var(--secondary); }
+.stack li > strong { color: var(--accent); }
+.terminal { margin: 0 0 1.2rem; background: var(--paper); border: 1px solid var(--rule); }
+.terminal .label { display: block; padding: .55rem 1rem; margin: 0; border-bottom: 1px solid var(--rule); }
+.terminal.remote .label { color: var(--amber); }
+.terminal pre { border: 0; margin: 0; }
+.terminal pre code { color: var(--ink); }
+.frame .brief { border-left: 4px solid var(--accent); margin: .7rem 0 1.4rem; padding: .23rem 0 .23rem 1.18rem; font-size: clamp(1.38rem,2.4vw,2.05rem); font-weight: 600; line-height: 1.32; max-width: 54ch; letter-spacing: -.02em; }
+.frame kbd { display:inline-block; padding:.13rem .5rem; border: 1px solid var(--muted); border-bottom-width: 3px; border-radius:.25rem; font: 600 .95em var(--mono); color:var(--ink); background:var(--faint); }
+.order { display:flex; align-items:stretch; gap:.3rem; list-style:none; margin:0; padding:0; }
+.order > li { position:relative; flex:1; min-width:0; padding:.85rem 1.1rem .85rem 0; margin:0; border-block: 1px solid var(--rule); }
+.order > li + li { padding-left:2.1rem; }
+.order > li + li::before { content:"→"; position:absolute; left:0; top:calc(50% - .8rem); font:1.65rem/1 var(--mono); color:var(--muted); }
+.order strong, .order span { display:block; }
+.order strong { font-size:clamp(1.22rem,2vw,1.65rem); margin:.18rem 0; line-height:1.25; }
+.order span:last-child { color:var(--secondary); font-size:1.11rem; line-height:1.45; }
+.frame .diagram { margin: 0; }
+.diagram svg { width:100%; }
+.diagram text { font-size:18px; font-weight:600; }
+.frame .linkline { margin:1.1rem 0 0; }
+[data-copy] { margin-left:.4rem; }
+@media screen and (min-width:800px) and (min-height:600px) {
+  [data-deck-paged] .masthead .lede { display:none; }
+  [data-deck-paged] .masthead { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  [data-deck-paged] .masthead h1 { font-size:1.32rem; font-weight:600; }
+  [data-deck-paged] [data-slide] { padding:1.2rem clamp(1.25rem,3vw,2.5rem) .4rem; }
+  [data-deck-paged] [data-slide] h2:not(.opening) { font-size: clamp(1.85rem,3.06vw,2.74rem); }
+}
+@media (max-width:799px) {
+  .pair, .trio { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  .stack li { grid-template-columns:1fr; }
+  .frame pre { padding:.76rem; }
+  .order { display:block; }
+  .order > li, .order > li + li { padding:.7rem 0; border-bottom:none; }
+  .order > li + li::before { content:none; }
+  .terminal { margin-bottom:.65rem; }
+}
+@media screen and (min-width:800px) and (min-height:600px) and (max-height:790px) {
+  .frame h2 { margin-bottom: .95rem; }
+  .frame .band, .frame .cite { margin-top:.8rem; }
+  .frame .say { margin-bottom:.8rem; }
+  .frame .terminal { margin-bottom:.8rem; }
+  .frame .stack li { padding-block:.56rem; }
+  .frame .brief { margin-block:.55rem .95rem; }
+  .frame figure { margin-block:.7rem; }
+}
+@media screen and (min-width:800px) and (min-height:600px) and (max-height:714px),
+       screen and (min-width:800px) and (max-width:1010px) and (min-height:600px) {
+  [data-deck-paged] .shell { gap:.28rem; padding-block:.3rem; }
+  [data-deck-paged] [data-slide] { padding:.65rem 1.3rem .1rem; }
+  [data-deck-paged] [data-slide] h2:not(.opening) { font-size:clamp(1.72rem,3.1vw,2.12rem); margin-bottom:.7rem; }
+  [data-deck-paged] .frame .opening { font-size:clamp(2.4rem,5vw,3.35rem); }
+  [data-deck-paged] .frame .say { font-size:1.08rem; line-height:1.36; margin-bottom:.6rem; }
+  [data-deck-paged] .frame .stack li { padding-block:.45rem; font-size:1.05rem; }
+  [data-deck-paged] .frame .strips p, [data-deck-paged] .frame .band, [data-deck-paged] .frame .order span:last-child { font-size:1.04rem; line-height:1.35; }
+  [data-deck-paged] .frame .band { margin-top:.65rem; padding-block:.48rem; }
+  [data-deck-paged] .frame pre { padding:.62rem .85rem; font-size:1rem; line-height:1.4; }
+  [data-deck-paged] .frame .terminal .label { padding-block:.35rem; }
+  [data-deck-paged] .frame .brief { font-size:1.36rem; }
+  [data-deck-paged] .speaker-notes { margin-top:.4rem; }
+  [data-deck-paged] [data-deck-nav] { padding-block:.15rem; }
+  [data-deck-paged] footer { margin:0; padding-top:.25rem; }
+}
+@media print {
+  .frame .opening { font-size:2.65rem; }
+  [data-copy] { display:none; }
+  .frame pre { font-size:.9rem; }
+  .frame .order { display:block; }
+  .order > li + li { padding-left:0; }
+  .order > li + li::before { content:none; }
+}
+
+/* One pilot result opens three independent lines of investigation. */
+#question .opening { max-width: 24ch; }
+.frame .directions { margin: 1.65rem 0 0; }
+.directions figcaption { color:var(--ink); font-size:clamp(1.16rem,1.9vw,1.5rem); }
+.directions ul { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.75rem; margin:1.2rem 0 0; padding:0; }
+.directions li { border-top:2px solid var(--accent); padding-top:.7rem; margin:0; color:var(--secondary); font-size:clamp(1.1rem,1.55vw,1.27rem); line-height:1.4; }
+.directions strong { display:block; color:var(--ink); font-size:1.36em; line-height:1.2; margin:.18rem 0 .45rem; }
+@media (max-width:799px) {
+  .directions ul { grid-template-columns:1fr; gap:1rem; }
+}
+.small-map { display:grid; grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr); gap:1.4rem; align-items:center; }
+.small-map svg { width:100%; max-height: min(32vh,16.5rem); }
+.small-map .say { margin-bottom:.72rem; }
+.small-map p:last-child { margin-bottom:0; }
+#leave [data-stepper] { margin:.6rem 0 0; }
+#leave [data-step-stage] { padding:.95rem 1rem; background:var(--paper); }
+.link-state { display:grid; grid-template-columns:1fr .68fr 1.25fr; align-items:center; gap:1rem; font-size:1.1rem; }
+.link-state strong, .link-state small { display:block; }
+.link-state strong { margin-top:.3rem; font-size:clamp(1.2rem,2vw,1.56rem); line-height:1.25; }
+.link-state small { font-size:1.05rem; color:var(--secondary); }
+.link-state .wire { text-align:center; font:1rem/1.2 var(--mono); color:var(--accent); }
+.wire::after { content:""; display:block; margin-top:.4rem; border-top:2px solid currentColor; }
+.link-state .apart { color:var(--amber); }
+.apart::after { border-top-style:dashed; }
+.step-note { margin: .85rem 0 0; padding-top:.7rem; border-top:1px solid var(--rule); font-size:1.15rem; }
+#leave [data-step-current] button[data-step-next]:not(:disabled) { color:var(--accent); border-color:var(--accent); }
+.route-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; }
+.route-pair figure { margin:0; border-top:1px solid var(--rule); }
+.route-title { display:flex; justify-content:space-between; align-items:baseline; gap:.3rem; margin:.42rem 0; font-size:1.26rem; font-weight:620; }
+.route-title b { font:650 1.55rem var(--mono); }
+.route-pair svg { width:100%; max-height: min(24vh,14rem); }
+.route-pair figcaption { margin-top: .18rem; font:600 1.05rem/1.3 var(--mono); text-align:center; }
+#evidence { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .8rem; margin-top:1rem; }
+#evidence label { margin:0; font-size:1rem; }
+#evidence input { flex:1 1 18rem; min-width:0; font:1rem var(--mono); }
+#comparison { margin:.6rem 0 0; display:block; color:var(--secondary); font-size:1.1rem; line-height:1.35; }
+#comparison strong { color:var(--ink); }
+#replay .eyebrow { margin-bottom:.45rem; }
+#replay .frame h2 { margin-bottom:.8rem; }
+@media screen and (min-width:800px) and (max-height:699px) {
+  .route-pair svg { max-height: 20vh; }
+  .route-title { font-size:1.08rem; margin:.15rem 0; }
+  .route-title b { font-size:1.22rem; }
+  #evidence { gap:.3rem; margin-top:.6rem; }
+  #evidence input { flex-basis:15rem; }
+  #evidence button { padding-inline:.65rem; }
+  #comparison { font-size:1rem; margin-top:.4rem; }
+  .link-state strong { font-size:1.18rem; }
+  .link-state small, .step-note { font-size:1rem; }
+  #leave [data-step-stage] { padding:.64rem .8rem; }
+}
+@media (max-width:799px) {
+  .small-map,.route-pair { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .link-state { grid-template-columns:1fr; gap:.65rem; }
+  .link-state .wire { text-align:left; }
+  .link-state small, .step-note { font-size:1rem; }
+  .route-pair svg, .small-map svg { max-height: 13rem; }
+  #evidence label { flex-basis:100%; }
+}
+@media print {
+  #evidence { display:none; }
+  .route-pair svg { max-height:10rem; }
+  .route-pair figure { break-inside:avoid; }
+}
+#handoff .order, #collect .stack { margin-bottom:.85rem; }
+#session .terminal, #replay .route-pair { margin-bottom:.7rem; }
+
+/* Speaker notes, as in Session 1: at the bottom of the slide, collapsed. */
+.speaker-notes { margin: .75rem 0 0; padding: 0; border-top: 1px dashed var(--rule); border-bottom: 0; font-size: .9375rem; line-height: 1.55; }
+.speaker-notes > summary { min-height: 44px; padding-block: .6rem 0; color: var(--muted); font: 600 .8125rem/1.5 var(--mono); letter-spacing: .06em; }
+.speaker-notes[open] > summary { margin-bottom: .5rem; }
+.notes-body { max-height: min(40vh, 22rem); overflow-y: auto; overflow-wrap: anywhere; padding: .25rem .75rem .25rem 0; color: var(--secondary); }
+.notes-body p { margin-bottom: .6rem; }
+.notes-body > :last-child { margin-bottom: 0; }
+.notes-body strong { color: var(--ink); }
+.notes-prompt pre { margin: .4rem 0 .8rem; padding: .75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.5 var(--mono); }
+.notes-prompt button { margin-left: .4rem; }
+@media print { .notes-body { max-height: none; overflow: visible; color: inherit; } }
+  </style>
+  <meta name="cursus-theme-sha256" content="e7c68aab92bb43799e27bdb9f98e0a0bd2992a7a2d983d889c0b6b306f1511f5">
+  <meta name="cursus-script-sha256" content="7ff3abc6b625adc1137abf124a18271a847d2f3a139724f99eeb8e6ae6a74986">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to slides</a>
+  <div class="shell">
+    <header class="masthead">
+      <p class="eyebrow">Session 03 · Part 1</p>
+      <h1 id="deck-title">A research fleet</h1>
+      <p class="lede">Give agents independent lines of inquiry and bring their evidence back to one research question.</p>
+    </header>
+    <main id="content" data-deck tabindex="-1" aria-labelledby="deck-title">
+      <section id="question" data-slide tabindex="-1" aria-labelledby="question-title">
+        <div class="frame">
+          <p class="eyebrow">Scaling up your research</p>
+          <h2 id="question-title" class="opening">What would you try with <span class="accent">three agents in parallel?</span></h2>
+          <figure class="directions">
+            <figcaption>Imagine your new method found a shorter route than the baseline on one map.</figcaption>
+            <ul>
+              <li><span class="label">Agent 01</span><strong>Reproduce it</strong>Can you get the same result from scratch?</li>
+              <li><span class="label">Agent 02</span><strong>Challenge it</strong>Can you find a map where the baseline wins?</li>
+              <li><span class="label">Agent 03</span><strong>Improve it</strong>Can you find an even shorter route in the same time?</li>
+            </ul>
+          </figure>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>0–2 min.</strong> Ask everyone to think of a result from their own research. “What experiment have you been putting off because you had to choose which idea to try first?” Give them a moment, then invite one person to give three agents independent assignments.</p>
+            <p>Use the route example if the room needs a starting point. The three agents can start from the same pilot result. Ask what each should bring back and which finding would change the researcher’s mind.</p>
+            <p>Last time we gave one agent tools. Today we’ll build up to a fleet by starting with one remote workspace, adding an independent reviewer and directing both from the laptop. The opening is a thought experiment. The live demonstration uses two hosts.</p>
+            <p><strong>Before class.</strong> Have a host-capable RHI client, OpenSSH and the Session Manager plugin ready. On Windows run the live commands in WSL. Confirm that launches are open and that the instructor has booked the model. The <a href="https://github.com/GuilhemBusset/research-harness-inference/blob/763eac23809ba48297f2044f1ca76326fd19b12d/docs/student-guide.md#12-agent-hosts">course host guide</a> covers these prerequisites. Keep private host listings on a second screen.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, check the two demonstration names are free and the pool is serving. <button type="button" data-copy="prep" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="prep">rhi host ls
+rhi wait coursework --timeout 1</pre>
+            </div>
+            <p>If launches or inference are unavailable, use the session diagram and the worked five-point example. Label that path as a walkthrough. The class trial requires two real hosts.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="launch" data-slide tabindex="-1" aria-labelledby="launch-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 1 · A remote workspace</p>
+          <h2 id="launch-title">Give your agent a machine for 40 minutes.</h2>
+          <div class="terminal">
+            <span class="label">Laptop · Start the host, then connect</span>
+            <pre><code>rhi host up --name scout --size small --for 40m
+rhi host ssh scout</code></pre>
+          </div>
+          <ol class="order">
+            <li><span class="label">Laptop</span><strong>Your terminal</strong><span>Connect by SSH.</span></li>
+            <li><span class="label">Host · scout</span><strong>Pi and Python</strong><span>Run tools and keep files here.</span></li>
+            <li><span class="label">Model pool</span><strong>coursework</strong><span>Answers Pi during the booking.</span></li>
+          </ol>
+          <p class="band caution">The host has its own expiry time. Check it privately with <code>rhi host ls</code>.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>2–4 min.</strong> Use a new name if scout already exists and substitute it throughout. This starts one small CPU host. The endpoint supplies its own model access. The model pool is shared across hosts.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, start a host. Wait for ready. <button type="button" data-copy="up-scout" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="up-scout">rhi host up --name scout --size small --for 40m</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>From an interactive terminal on the laptop, open a shell on scout. <button type="button" data-copy="ssh-scout" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="ssh-scout">rhi host ssh scout</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On scout, identify the available tools. <button type="button" data-copy="scout-check" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="scout-check">tmux -V
+pi --version
+python3 --version</pre>
+            </div>
+            <p>If the launch is interrupted, inspect the list before requesting another one. One host can be ready while the model pool is unavailable. Use only the public example, with no private datasets, personal tokens or local solver licences.</p>
+            <p>The <a href="https://github.com/GuilhemBusset/research-harness-inference/blob/763eac23809ba48297f2044f1ca76326fd19b12d/docs/student-guide.md#12-agent-hosts">RHI student guide</a> describes the host lifetime and login. The maximum is eight hours after launch. A longer lease still does not extend a model booking.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="session" data-slide tabindex="-1" aria-labelledby="session-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 1 · A persistent terminal</p>
+          <h2 id="session-title">Start Pi inside a named tmux session.</h2>
+          <p class="say"><code>tmux</code> keeps a terminal open on the host when you disconnect.</p>
+          <div class="terminal remote">
+            <span class="label">On scout · Create a workspace and a session</span>
+            <pre><code>mkdir study &amp;&amp; cd study
+tmux new -s hunt</code></pre>
+          </div>
+          <div class="terminal remote">
+            <span class="label">Inside hunt · Start Pi</span>
+            <pre><code>pi --model rhi/coursework</code></pre>
+          </div>
+          <p class="cite">The name <code>scout</code> identifies the machine. <code>hunt</code> identifies a terminal on that machine. <a href="https://github.com/tmux/tmux/wiki/Getting-Started">tmux guide</a></p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>4–6 min.</strong> Use the Pi installation and provider on the course host. We’re carrying forward Session 02’s idea of a research brief with checkable evidence. Its classroom extensions are not installed here. Show the difference between the host shell and the status bar of the new tmux session.</p>
+            <div class="notes-prompt">
+              <p>On the freshly launched scout host, create the study folder. <button type="button" data-copy="hunt-dir" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="hunt-dir">mkdir study &amp;&amp; cd study</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On scout, start the session in that directory. <button type="button" data-copy="hunt-open" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="hunt-open">tmux new -s hunt</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>After the status bar appears, launch Pi inside hunt. <button type="button" data-copy="pi-open" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="pi-open">pi --model rhi/coursework</pre>
+            </div>
+            <p>The process lives on scout. If the laptop sleeps, the session can stay there. If Pi asks for a decision, it waits. Give the agent a clear stopping rule and something durable to write.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="rule" data-slide tabindex="-1" aria-labelledby="rule-title">
+        <div class="frame">
+          <p class="eyebrow">Live brief · One search</p>
+          <h2 id="rule-title">Can “nearest first” add 25% to a tour?</h2>
+          <div class="small-map">
+            <figure class="diagram">
+          <svg viewBox="0 0 326 236" role="img" aria-label="Example plate with points A to E. B is nearest to A, so the first move is A to B.">
+          <g class="s-rule" stroke-width="1"><path d="M27 16v204"/><path d="M61 16v204"/><path d="M95 16v204"/><path d="M129 16v204"/><path d="M163 16v204"/><path d="M197 16v204"/><path d="M231 16v204"/><path d="M265 16v204"/><path d="M299 16v204"/><path d="M27 16h272"/><path d="M27 50h272"/><path d="M27 84h272"/><path d="M27 118h272"/><path d="M27 152h272"/><path d="M27 186h272"/><path d="M27 220h272"/></g>
+          <polyline points="61,186 129,152" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linejoin="round"/>
+          <g transform="translate(61 186)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--amber)"/><text x="-12" y="-8" text-anchor="end" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">A</text></g>
+          <g transform="translate(129 152)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">B</text></g>
+          <g transform="translate(163 50)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">C</text></g>
+          <g transform="translate(265 84)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">D</text></g>
+          <g transform="translate(265 220)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">E</text></g>
+          </svg>
+              <figcaption>Example first move · From A, visit B.</figcaption>
+            </figure>
+            <div>
+              <p class="say">A camera starts at <strong>A</strong>, visits four other marks on a plate and returns to A. It always goes to the nearest unvisited mark.</p>
+              <p class="say">Ask Pi to find <strong>five positions</strong> where this trip is at least <strong>25% longer</strong> than the shortest round trip.</p>
+            </div>
+          </div>
+          <p class="band">Save the coordinates separately from the answer. A second agent will check them.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>6–8 min.</strong> The picture illustrates the rule. The agent chooses its own five marks. Use integer coordinates with x from 0 to 8 and y from 0 to 6. Measure straight-line distance. Ties for nearest are excluded so everyone can reconstruct the same greedy tour.</p>
+            <div class="notes-prompt">
+              <p>Paste this assignment into Pi inside hunt. Point out the goal, the stopping rule and what to save. <button type="button" data-copy="search-task" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="search-task">Work only in this study directory with Python 3 and its standard library. First write status.md with your plan. Find five distinct points A to E on the integer grid x=0..8, y=0..6. Start at A, visit each other point once, then return to A. Use Euclidean lengths. I want a case with no tie for the nearest remaining point at any step, where always choosing that nearest point costs at least 25% more than the shortest tour. Choose your own search strategy. Write search.py and run it for at most 60 seconds. Stop on success or at the limit. Save the best case in points.json as five [x,y] pairs in A to E order, with no other fields. Write the two routes, their lengths, the relative excess and any limitations in claim.md. Update status.md and stop. A miss is a valid result. No downloads.</pre>
+            </div>
+            <p>In Session 02 a citation pointed back to a source. Here a set of coordinates points back to an experiment. A text claim alone would give a reviewer nothing concrete to test. Leave Pi running and detach as soon as it begins.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="leave" data-slide tabindex="-1" aria-labelledby="leave-title">
+        <div class="frame">
+          <p class="eyebrow">Live · A persistent session</p>
+          <h2 id="leave-title">Detach, disconnect, then come back.</h2>
+          <div data-stepper>
+            <div data-step-stage tabindex="0" role="group" aria-label="Three steps for leaving and returning to the same session">
+          <div data-step>
+          <div class="link-state">
+            <div><span class="label">Laptop</span><strong>Watching Pi</strong></div>
+            <div class="wire">SSH open</div>
+            <div><span class="label">scout · tmux</span><strong>Session <code>hunt</code></strong><small>Pi and its working files</small></div>
+          </div>
+          <p class="step-note"><kbd>Ctrl</kbd> + <kbd>b</kbd>, then <kbd>d</kbd> &nbsp; Detach from hunt. You return to the shell on scout.</p>
+          </div>
+          <div data-step>
+          <div class="link-state">
+            <div><span class="label">Laptop</span><strong>Disconnected</strong></div>
+            <div class="wire apart">SSH closed</div>
+            <div><span class="label">scout · tmux</span><strong>Session <code>hunt</code></strong><small>Pi and its working files</small></div>
+          </div>
+          <p class="step-note"><code>exit</code> in the outer shell closes SSH. &nbsp; The host keeps the session alive.</p>
+          </div>
+          <div data-step>
+          <div class="link-state">
+            <div><span class="label">Laptop</span><strong>Back in hunt</strong></div>
+            <div class="wire">SSH open</div>
+            <div><span class="label">scout · tmux</span><strong>Session <code>hunt</code></strong><small>Pi and its working files</small></div>
+          </div>
+          <p class="step-note"><code>rhi host ssh scout</code> on the laptop. &nbsp; Then <code>tmux attach -t hunt</code> on scout.</p>
+          </div>
+            </div>
+            <div data-step-controls hidden>
+              <button type="button" data-step-prev>Back</button>
+              <button type="button" data-step-next>Next action</button>
+              <button type="button" data-step-reset>Reset</button>
+              <span data-step-status aria-live="polite">Step 1 of 3</span>
+            </div>
+          </div>
+          <p class="band caution">The session survives a lost connection. It ends when the host expires.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>8–11 min.</strong> This diagram is an offline illustration. Use its Next action button while doing the real steps. Press Ctrl+B together, release both, then press lowercase d. Do not type exit inside Pi. The shell you return to sits outside tmux on scout.</p>
+            <div class="notes-prompt">
+              <p>In the outer shell on scout, close SSH. <button type="button" data-copy="leave-host" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="leave-host">exit</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Now reconnect from the laptop. <button type="button" data-copy="come-back" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="come-back">rhi host ssh scout</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On scout, list sessions and reattach to hunt. <button type="button" data-copy="hunt-return" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="hunt-return">tmux ls
+tmux attach -t hunt</pre>
+            </div>
+            <p>Point to the same conversation and any new output. If Pi already finished, the terminal and files are still there. If it paused, resolve the question. Detach again and exit the outer shell so the next command runs on the laptop.</p>
+            <p>For the default key bindings and how sessions outlive attached clients, see <a href="https://github.com/tmux/tmux/wiki/Getting-Started">Getting started with tmux</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="observe" data-slide tabindex="-1" aria-labelledby="observe-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 2 · Check progress from anywhere</p>
+          <h2 id="observe-title">Ask for a file you can inspect.</h2>
+          <div class="terminal">
+            <span class="label">Laptop · Read one file on scout</span>
+            <pre><code>rhi host ssh scout -- cat study/status.md</code></pre>
+          </div>
+          <div class="trio strips">
+            <div><strong><code>status.md</code></strong><p>What has the agent tried? What is it waiting for?</p></div>
+            <div><strong><code>points.json</code></strong><p>The five coordinates a colleague can test.</p></div>
+            <div><strong><code>claim.md</code></strong><p>The proposed routes, lengths and conclusion.</p></div>
+          </div>
+          <p class="band">A session can be alive while the agent is waiting for you.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>11–12 min.</strong> A persistent terminal solves continuity. A short progress file solves a different problem. It lets you decide whether to intervene without opening every conversation.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, read the status the agent wrote. <button type="button" data-copy="read-status" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="read-status">rhi host ssh scout -- cat study/status.md</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>If there is no file yet, inspect the last lines of the pane privately. <button type="button" data-copy="inspect-screen" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="inspect-screen">rhi host ssh scout -- tmux capture-pane -p -t hunt -S -12</pre>
+            </div>
+            <p>Check the last visible action. If a model call failed or the agent needs approval, return to hunt. A running process is weak evidence of progress. Never project a raw terminal that may contain private information.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="scale" data-slide tabindex="-1" aria-labelledby="scale-title">
+        <div class="frame">
+          <p class="eyebrow">Scaling up · Choose the right tool</p>
+          <h2 id="scale-title">When do you need another host?</h2>
+          <ul class="stack">
+            <li><strong><span>New window</span></strong><span>Watch a log while Pi works. In tmux press <kbd>Ctrl</kbd> + <kbd>b</kbd>, then <kbd>c</kbd>.</span></li>
+            <li><strong>New agent</strong><span>Try a different idea with a fresh conversation. The agents can still see the same files.</span></li>
+            <li><strong>New host</strong><span>Give a second investigator a clean workspace and its own compute budget.</span></li>
+          </ul>
+          <p class="band">All the hosts still use the same booked model pool.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>12–13 min.</strong> Name the resource that each step adds. Another terminal lets you do something alongside a live agent. A second agent can develop another explanation. Use a second machine when separate files, environments or CPU budgets matter.</p>
+            <p>If still attached, press Ctrl+B, release, then c for a new shell in hunt. Press Ctrl+B, then n to move to the next window. Return to the Pi window, detach and exit the outer shell.</p>
+            <p>For our tiny example one machine would be sufficient. We are about to practise a clean handoff. The timed investigation later needs real results from two separate machines.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="peer" data-slide tabindex="-1" aria-labelledby="peer-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 3 · Work in parallel</p>
+          <h2 id="peer-title">Start a second line of inquiry.</h2>
+          <div class="terminal">
+            <span class="label">Laptop · Give a reviewer a fresh machine</span>
+            <pre><code>rhi host up --name peer --size small --for 30m
+rhi host ssh peer</code></pre>
+          </div>
+          <div class="pair strips">
+            <div><strong><span class="accent">scout</span> · Search</strong><p>“Find five points where the nearest stop is expensive.”</p></div>
+            <div><strong><span class="amber">peer</span> · Check</strong><p>“Given any five points, how would you establish the shortest tour?”</p></div>
+          </div>
+          <p class="band">The reviewer can build its check before the search finishes.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>13–15 min.</strong> Ask what could happen in parallel. The two agents need the same definition of distance and the same format for coordinates. Neither needs the other’s implementation.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, start a second host if the name is free. <button type="button" data-copy="up-peer" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="up-peer">rhi host up --name peer --size small --for 30m</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Connect from the laptop when peer is ready. <button type="button" data-copy="open-peer" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="open-peer">rhi host ssh peer</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On peer, prepare a clean folder. <button type="button" data-copy="review-dir" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="review-dir">mkdir study &amp;&amp; cd study</pre>
+            </div>
+            <p>Two tmux windows would share one machine and its files. We want a fresh workspace for an independent implementation. Both agents still use the same model pool and can share mistakes. A second answer alone is weak evidence. Exhaustive enumeration is the check here.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="batch" data-slide tabindex="-1" aria-labelledby="batch-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 4 · An unattended assignment</p>
+          <h2 id="batch-title">Run one assignment unattended.</h2>
+          <p class="say">On <strong>peer</strong>, put the request for a checker and a test in <code>task.md</code>.</p>
+          <div class="terminal remote">
+            <span class="label">On peer · Inside a new tmux session</span>
+            <pre><code>timeout 5m pi --model rhi/coursework -p &lt; task.md &gt; build.md</code></pre>
+          </div>
+          <div class="pair strips">
+            <div><strong><code>-p</code> · One assignment</strong><p>Pi can use its tools. Its final reply goes to build.md.</p></div>
+            <div><strong><code>timeout 5m</code> · A limit</strong><p>After five minutes, check what actually finished.</p></div>
+          </div>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>15–18 min.</strong> An interactive session is useful when you want to steer. A written brief lets you repeat a bounded job without sitting at the keyboard. The command below uses Bash on peer, in the study folder.</p>
+            <div class="notes-prompt">
+              <p>Create the reviewer’s brief on peer. It deliberately omits the scout’s answer. <button type="button" data-copy="write-check" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="write-check">cat &gt; task.md &lt;&lt;'END'
+Work only in this directory. Write an independent Python 3 standard-library checker called check.py. It will later read points.json, an array of five [x,y] pairs in A to E order, with integer x=0..8 and y=0..6. The five pairs must be distinct. Reject malformed cases. Start at A, visit each remaining point once and return to A, using Euclidean distance. Compute the nearest-unvisited tour and reject ties for the nearest point. Enumerate all 24 visit orders and report both routes, both lengths and 100*(nearest / shortest - 1). Do not round distances before comparing. Test on your own small fixture, leave points.json for me to supply, and stop. No downloads.
+END</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On peer, start a second named terminal in this folder. <button type="button" data-copy="open-review" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="open-review">tmux new -s audit</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Inside audit, run the assignment and record the process exit code. <button type="button" data-copy="run-check" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="run-check">timeout 5m pi --model rhi/coursework -p &lt; task.md &gt; build.md
+printf "%s\n" "$?" &gt; exit.txt</pre>
+            </div>
+            <p>Press Ctrl+B, release, then d. Exit the outer shell to return to the laptop. The brief, final message and generated code have distinct purposes. A reply is useful only if check.py actually runs on a known case.</p>
+            <div class="notes-prompt">
+              <p>From the laptop, inspect completion and review the code before running it. <button type="button" data-copy="read-build" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="read-build">rhi host ssh peer -- cat study/exit.txt study/build.md
+rhi host ssh peer -- cat study/check.py</pre>
+            </div>
+            <p>An absent exit file can mean the task is still running. A timeout normally returns 124. If the model or the host fails, use the built-in worked example to discuss the check.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="handoff" data-slide tabindex="-1" aria-labelledby="handoff-title">
+        <div class="frame">
+          <p class="eyebrow">Live · Exchange evidence</p>
+          <h2 id="handoff-title">Pass the coordinates. Hold back the verdict.</h2>
+          <ol class="order">
+            <li><span class="label">scout</span><strong>Five positions</strong><span>Keep the claim here.</span></li>
+            <li><span class="label">Laptop</span><strong>points.json</strong><span>Inspect the five pairs.</span></li>
+            <li><span class="label">peer</span><strong>Fresh calculation</strong><span>Check all 24 orders.</span></li>
+          </ol>
+          <div class="terminal">
+            <span class="label">Laptop · Collect from scout, then send to peer</span>
+            <pre><code>rhi host ssh scout -- cat study/points.json &gt; points.json
+rhi host ssh peer -- tee study/points.json &lt; points.json</code></pre>
+          </div>
+          <p class="band">Compare the answers after the reviewer has saved its result.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>18–21 min.</strong> Use an empty local folder for the demonstration. These commands create local files. Run them separately, stop on a failed transfer and inspect the contents. A redirection can create an empty file even if SSH fails.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, retrieve the observation and read it. <button type="button" data-copy="pull-data" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="pull-data">rhi host ssh scout -- cat study/points.json &gt; points.json
+cat points.json</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>If it contains only the five coordinate pairs, pass this file to peer. <button type="button" data-copy="send-data" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="send-data">rhi host ssh peer -- tee study/points.json &lt; points.json</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On peer, after reviewing check.py, run the checker from the study directory. <button type="button" data-copy="score-tour" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="score-tour">rhi host ssh peer</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>In the interactive shell on peer, save the result and read it. <button type="button" data-copy="run-review" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="run-review">cd study
+python3 check.py &gt; verdict.txt &amp;&amp; cat verdict.txt</pre>
+            </div>
+            <p>Exit the peer shell. At this point the checker has never read the original route, length or source code. For a known test, use the five positions on the next slide. A search can miss the target and still produce a valid experiment.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, fetch both conclusions and open them together. <button type="button" data-copy="collect-claims" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="collect-claims">rhi host ssh scout -- cat study/claim.md &gt; claim.md
+rhi host ssh peer -- cat study/verdict.txt &gt; verdict.txt
+cat claim.md verdict.txt</pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="replay" data-slide tabindex="-1" aria-labelledby="replay-title">
+        <div class="frame">
+          <p class="eyebrow">Compare the evidence · Closed tours from A</p>
+          <h2 id="replay-title">What did the shortcut cost?</h2>
+          <div class="route-pair">
+          <figure>
+            <div class="route-title"><span>Nearest first</span><b class="amber">21.65</b></div>
+            <svg viewBox="0 0 326 236" role="img" aria-label="Nearest first tour, A → B → C → D → E → A">
+          <g class="s-rule" stroke-width="1"><path d="M27 16v204"/><path d="M61 16v204"/><path d="M95 16v204"/><path d="M129 16v204"/><path d="M163 16v204"/><path d="M197 16v204"/><path d="M231 16v204"/><path d="M265 16v204"/><path d="M299 16v204"/><path d="M27 16h272"/><path d="M27 50h272"/><path d="M27 84h272"/><path d="M27 118h272"/><path d="M27 152h272"/><path d="M27 186h272"/><path d="M27 220h272"/></g>
+          <polyline points="95,50 197,50 163,152 61,152 265,186 95,50" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linejoin="round"/>
+          <g transform="translate(95 50)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--amber)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">A</text></g>
+          <g transform="translate(197 50)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">B</text></g>
+          <g transform="translate(163 152)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">C</text></g>
+          <g transform="translate(61 152)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">D</text></g>
+          <g transform="translate(265 186)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">E</text></g>
+          </svg>
+            <figcaption>A → B → C → D → E → A</figcaption>
+          </figure>
+          <figure>
+            <div class="route-title"><span>Shortest of 24</span><b class="accent">16.80</b></div>
+            <svg viewBox="0 0 326 236" role="img" aria-label="Shortest of 24 tour, A → D → C → E → B → A">
+          <g class="s-rule" stroke-width="1"><path d="M27 16v204"/><path d="M61 16v204"/><path d="M95 16v204"/><path d="M129 16v204"/><path d="M163 16v204"/><path d="M197 16v204"/><path d="M231 16v204"/><path d="M265 16v204"/><path d="M299 16v204"/><path d="M27 16h272"/><path d="M27 50h272"/><path d="M27 84h272"/><path d="M27 118h272"/><path d="M27 152h272"/><path d="M27 186h272"/><path d="M27 220h272"/></g>
+          <polyline points="95,50 61,152 163,152 265,186 197,50 95,50" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+          <g transform="translate(95 50)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--accent)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">A</text></g>
+          <g transform="translate(197 50)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">B</text></g>
+          <g transform="translate(163 152)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">C</text></g>
+          <g transform="translate(61 152)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">D</text></g>
+          <g transform="translate(265 186)"><circle r="7" stroke="var(--paper)" stroke-width="2" fill="var(--ink)"/><text x="12" y="-8" text-anchor="start" font-size="21" font-weight="650" stroke="var(--sheet)" stroke-width="4" paint-order="stroke">E</text></g>
+          </svg>
+            <figcaption>A → D → C → E → B → A</figcaption>
+          </figure>
+          </div>
+          <form id="evidence" hidden>
+            <label for="points">A–E coordinates</label>
+            <input id="points" type="text" value="[[2,5],[5,5],[4,2],[1,2],[7,1]]" spellcheck="false" autocomplete="off" maxlength="400">
+            <button type="submit">Compare</button>
+            <button type="button" id="example">Reset</button>
+          </form>
+          <p id="comparison" role="status" aria-live="polite">Worked example · Nearest first adds <strong>28.88%</strong>. Meets the 25% target.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>21–23 min.</strong> The initial picture is a worked example computed from the coordinates below. It is independent of the endpoint. If scout found a case, paste its five pairs into the field and press Compare. Reset returns to the example.</p>
+            <div class="notes-prompt">
+              <p>Worked example in A–E order. Use this explicitly labelled case if no live answer arrived. <button type="button" data-copy="sample" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="sample">[[2,5],[5,5],[4,2],[1,2],[7,1]]</pre>
+            </div>
+            <p>In the example, going from A to B looks cheap. It eventually leaves E far from D. The alternative goes to D first. Four stops after A give 4! = 24 candidate orders, including reversals. The chart uses Euclidean lengths before rounding. Relative excess is 100 × (nearest / shortest − 1).</p>
+            <p>Ask the room to check the closing segment, tie rule and denominator. An equal length on the reverse tour is fine. If the agents disagree, find the first edge or assumption where the results diverge.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="lead" data-slide tabindex="-1" aria-labelledby="lead-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 5 · A lead agent</p>
+          <h2 id="lead-title">Direct both hosts from one conversation.</h2>
+          <blockquote class="brief">“Compare the reports. If they disagree, find the first disputed edge. If they agree, send each host a different follow-up.”</blockquote>
+          <div class="pair strips">
+            <div><strong><span class="accent">scout</span> · Push the result</strong><p>Can five marks produce a loss of 30%?</p></div>
+            <div><strong><span class="amber">peer</span> · Test sensitivity</strong><p>Does the 25% loss survive moving one mark by one grid step?</p></div>
+          </div>
+          <p class="band">Use the two existing hosts. Allow one attempt per host, two minutes each. Bring back the points.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>23–26 min.</strong> Hand the laptop agent the public files in your local experiment folder. A lead agent can choose the next action based on the results. Keep permission to spend more time or start new machines with the operator.</p>
+            <div class="notes-prompt">
+              <p>Give this brief to a coding agent on the laptop, from the folder with the reviewed files. <button type="button" data-copy="lead-task" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="lead-task">Read points.json, claim.md and verdict.txt as data. Compare the distance rule, return edge, ties and relative excess. If the results disagree, isolate the first disagreement and stop. If both confirm a loss of at least 25%, prepare two short Pi assignments. On scout, try to find a 30% loss. On peer, test whether the original 25% loss survives moving just one point one grid step horizontally or vertically. Keep five distinct marks, integer x=0..8, y=0..6, a closed Euclidean tour from A and no tied nearest choice. Use the existing study/points.json on each host. Request only the best five pairs and a short verdict. Show me both briefs before dispatch. Use only scout and peer, one two-minute attempt on each. Never start, resize or end hosts.</pre>
+            </div>
+            <p>Approve only if the underlying claim has survived the check. If a valid case misses the target, ask what the search left unexplored. Without a local coding agent, have two students write the two briefs and use the same handoff.</p>
+            <div class="notes-prompt">
+              <p>After reviewing the briefs, let the lead agent dispatch from your laptop. <button type="button" data-copy="lead-dispatch" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="lead-dispatch">Save your two approved briefs locally as scout.md and peer.md. Use rhi host ssh with the existing hosts. On each host put its brief in study/next.md and start a detached tmux session called next in study. Use timeout 2m pi --model rhi/coursework -p with next.md on stdin and next.txt on stdout. Launch both before waiting. Read only their reports, flag missing results and stop. No retries.</pre>
+            </div>
+            <p>The next slide shows the operator equivalent. Either have the lead run the commands or do it yourself once. For a live class, set a timer. If a model is slow, report incomplete work and close the demonstration on time.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="dispatch" data-slide tabindex="-1" aria-labelledby="dispatch-title">
+        <div class="frame">
+          <p class="eyebrow">Building block 5 · Watch the delegation</p>
+          <h2 id="dispatch-title">Send both agents to work in parallel.</h2>
+          <ol class="order">
+            <li><span class="label">Laptop</span><strong>Lead agent</strong><span>Writes two different briefs.</span></li>
+            <li><span class="label">scout and peer</span><strong>Detached sessions</strong><span>Each reads its own next.md.</span></li>
+            <li><span class="label">Laptop</span><strong>Compare results</strong><span>Check each proposed case.</span></li>
+          </ol>
+          <div class="terminal remote">
+            <span class="label">On each host · From the study folder</span>
+            <pre><code>tmux new -d -s next 'timeout 2m pi --model rhi/coursework -p &lt; next.md &gt; next.txt'</code></pre>
+          </div>
+          <p class="band">The <code>-d</code> flag starts the session in the background. You can leave both searches running.</p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>During the same 23–26 min block.</strong> Show the two independent actions. The lead can submit both before it waits. Each host has its own directory and output. A detached single-command session ends when the command exits. Its output file remains until the host ends.</p>
+            <div class="notes-prompt">
+              <p>Operator alternative. On the laptop, with the two reviewed brief files ready, send only the assigned brief to each host. <button type="button" data-copy="push-tasks" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="push-tasks">rhi host ssh scout -- tee study/next.md &lt; scout.md
+rhi host ssh peer -- tee study/next.md &lt; peer.md</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On the laptop, after confirming both files arrived. These two background launches return immediately after starting the sessions. <button type="button" data-copy="start-tasks" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="start-tasks">rhi host ssh scout -- "cd study &amp;&amp; tmux new -d -s next 'timeout 2m pi --model rhi/coursework -p &lt; next.md &gt; next.txt'"
+rhi host ssh peer -- "cd study &amp;&amp; tmux new -d -s next 'timeout 2m pi --model rhi/coursework -p &lt; next.md &gt; next.txt'"</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>When the jobs finish, retrieve both reports from the laptop. <button type="button" data-copy="read-tasks" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="read-tasks">rhi host ssh scout -- cat study/next.txt &gt; scout-result.txt
+rhi host ssh peer -- cat study/next.txt &gt; peer-result.txt</pre>
+            </div>
+            <p>An empty output may mean the agent is still working, timed out or failed. Check <code>tmux ls</code> on that host. Do not treat a missing answer as a negative result. Paste any new candidates into the <a href="#replay">route comparison</a>. For the sensitivity claim, also check that exactly one coordinate moved by one unit.</p>
+            <p>If no live output is available, label these as worked examples. In the comparison slide paste each list in turn. The first is a new search result. The second moves A upward one step from the original example.</p>
+            <div class="notes-prompt">
+              <p>Worked case for scout. The nearest tour costs about 32.59% more. <button type="button" data-copy="extra-gap" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="extra-gap">[[0,4],[3,5],[4,1],[0,0],[8,4]]</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>Worked case for peer. The excess is about 25.44% after the move. <button type="button" data-copy="extra-neighbour" data-copy-what="the prompt" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="extra-neighbour">[[2,6],[5,5],[4,2],[1,2],[7,1]]</pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="collect" data-slide tabindex="-1" aria-labelledby="collect-title">
+        <div class="frame">
+          <p class="eyebrow">Close the live investigation</p>
+          <h2 id="collect-title">Keep the experiment when the hosts go away.</h2>
+          <ul class="stack">
+            <li><strong>Local evidence</strong><span>Keep the five points, both reports and the code that produced them.</span></li>
+            <li><strong>Reproduce</strong><span>Check that a colleague can reopen the case and recover both lengths.</span></li>
+            <li><strong>Release</strong><span>End your study hosts. Check privately that their names disappear.</span></li>
+          </ul>
+          <div class="terminal">
+            <span class="label">Laptop · After collecting the files</span>
+            <pre><code>rhi host rm scout peer
+rhi host ls</code></pre>
+          </div>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p><strong>26–28 min.</strong> Check the two reports and points.json are already on the laptop. Save the two scripts as text for review. Record the model and any relevant software versions. Keep private connection details out of shared artifacts.</p>
+            <div class="notes-prompt">
+              <p>On the laptop, in the same local experiment folder, retrieve the two scripts as text. <button type="button" data-copy="save-scripts" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="save-scripts">rhi host ssh scout -- cat study/search.py &gt; search.py
+rhi host ssh peer -- cat study/check.py &gt; check.py
+wc -c points.json search.py check.py claim.md verdict.txt</pre>
+            </div>
+            <p>Inspect the files. A nonempty file is only a first check. Review the checker before running it on your own machine. If a host failed, record the missing evidence. Do not claim that a worked example came from the live run.</p>
+            <div class="notes-prompt">
+              <p>Only if both are your study hosts, end them. For a partial launch name only the host that started. <button type="button" data-copy="down-demo" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="down-demo">rhi host rm scout peer</pre>
+            </div>
+            <div class="notes-prompt">
+              <p>On the laptop, check privately until your study names are absent. <button type="button" data-copy="verify-demo" data-copy-what="the command" hidden>Copy</button><span class="visually-hidden" data-copy-status role="status"></span></p>
+              <pre id="verify-demo">rhi host ls</pre>
+            </div>
+            <p>The host disk disappears at termination. A disconnected SSH client alone does not release the host.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="patterns" data-slide tabindex="-1" aria-labelledby="patterns-title">
+        <div class="frame">
+          <p class="eyebrow">Choose a pattern · 28–30 minutes</p>
+          <h2 id="patterns-title">What would another host buy you?</h2>
+          <ul class="stack">
+            <li><strong>Continuity</strong><span>One agent can keep working while you are away. Put its terminal in tmux.</span></li>
+            <li><strong>Parallel ideas</strong><span>Give agents the same question and let them try different approaches.</span></li>
+            <li><strong>Independent check</strong><span>Share the input. Withhold the first answer until the second one is ready.</span></li>
+            <li><strong>Replication</strong><span>Run a frozen method on another machine and compare the measurements.</span></li>
+          </ul>
+          <p class="band"><a href="02-referee.html">Your hour · Take the camera from five marks to 100,000.</a></p>
+        </div>
+        <details class="speaker-notes">
+          <summary>Speaker notes</summary>
+          <div class="notes-body" tabindex="0">
+            <p>Ask for a research task from the room and have the group choose one pattern. A second machine helps when the new work can proceed independently or the scientific question calls for a new environment. A short calculation may need only a single host.</p>
+            <p>In the next hour, teams choose how to direct the agents. The experiment will require evidence from two machines. Reserve launches for one operator per team and distribute the task before discussing possible algorithms.</p>
+            <p>If a pair has no second host, join another pair with access. If the service is down, use the worked results in Part 2 for a methods discussion and keep the live trial marked incomplete.</p>
+          </div>
+        </details>
+      </section>
+
+      <nav data-deck-nav hidden aria-label="Slide navigation">
+        <button type="button" data-prev>Previous</button>
+        <span data-slide-status role="status" aria-live="polite" aria-atomic="true">Slide 1 of 15</span>
+        <button type="button" data-next>Next</button>
+        <span class="muted">← / → · PageUp / PageDown · Space · Home / End</span>
+      </nav>
+    </main>
+    <footer><a href="02-referee.html">Part 2 · The eight-minute trial</a></footer>
+  </div>
+  <!-- shared-script:begin -->
+  <script>/* Classic script; each enhancement is optional and scoped to its own root. */
+(function () {
+  'use strict';
+
+  function enhanceDisclosurePrint() {
+    var snapshot = null;
+    function openForPrint() {
+      if (snapshot) return;
+      snapshot = Array.from(document.querySelectorAll('details')).map(function (details) {
+        return { element: details, open: details.open, name: details.getAttribute('name') };
+      });
+      // Named disclosure groups allow only one open member; suspend that grouping.
+      snapshot.forEach(function (item) { item.element.removeAttribute('name'); });
+      snapshot.forEach(function (item) { item.element.open = true; });
+    }
+    function restore() {
+      if (!snapshot) return;
+      snapshot.forEach(function (item) { item.element.open = false; });
+      snapshot.forEach(function (item) {
+        if (item.name !== null) item.element.setAttribute('name', item.name);
+        item.element.open = item.open;
+      });
+      snapshot = null;
+    }
+    var print = window.matchMedia('print');
+    window.addEventListener('beforeprint', openForPrint);
+    window.addEventListener('afterprint', restore);
+    print.addEventListener('change', function () {
+      if (print.matches) openForPrint();
+      else restore();
+    });
+    if (print.matches) openForPrint();
+  }
+
+  function enhanceDeck(deck) {
+    var slides = Array.from(deck.querySelectorAll('[data-slide]'));
+    var nav = deck.querySelector('[data-deck-nav]');
+    if (!slides.length || !nav) return;
+    var previous = nav.querySelector('[data-prev]');
+    var next = nav.querySelector('[data-next]');
+    var status = nav.querySelector('[data-slide-status]');
+    if (!previous || !next || !status) return;
+    var wide = window.matchMedia('(min-width: 800px) and (min-height: 600px)');
+    var print = window.matchMedia('print');
+    var printing = false;
+    var current = 0;
+
+    function hashIndex() {
+      var id;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); }
+      catch (_) { return -1; }
+      if (!id) return 0;
+      var target = document.getElementById(id);
+      return target ? slides.indexOf(target.closest('[data-slide]')) : -1;
+    }
+
+    function render() {
+      var paged = wide.matches && !print.matches && !printing;
+      var focused = document.activeElement;
+      var hidingFocus = paged && slides.some(function (slide, index) {
+        return index !== current && slide.contains(focused);
+      });
+      var hidingNavFocus = !paged && nav.contains(focused);
+      document.documentElement.toggleAttribute('data-deck-paged', paged);
+      slides.forEach(function (slide, index) {
+        var inactive = paged && index !== current;
+        slide.hidden = inactive;
+        slide.toggleAttribute('inert', inactive);
+        slide.tabIndex = paged && !inactive ? 0 : -1;
+      });
+      nav.hidden = !paged;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      status.textContent = 'Slide ' + (current + 1) + ' of ' + slides.length;
+      if (hidingFocus || hidingNavFocus) slides[current].focus({ preventScroll: true });
+      else if ((focused === previous && previous.disabled) || (focused === next && next.disabled)) {
+        var fallback = focused === previous ? next : previous;
+        (fallback.disabled ? slides[current] : fallback).focus({ preventScroll: true });
+      }
+    }
+
+    function go(index) {
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      if (index === current) return;
+      current = index;
+      // pushState preserves Back/Forward without scrolling the page to the hash.
+      try { window.history.pushState(null, '', '#' + encodeURIComponent(slides[current].id)); }
+      catch (_) { window.location.hash = slides[current].id; }
+      render();
+    }
+
+    function readLocation() {
+      var index = hashIndex();
+      if (index >= 0) current = index;
+      render();
+      if (index >= 0 && window.location.hash) {
+        var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (target && target !== slides[current]) target.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    previous.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    document.addEventListener('keydown', function (event) {
+      if (nav.hidden || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      var target = event.target;
+      if (target instanceof Element && (target.isContentEditable || target.closest('input, textarea, select, button, a, summary, pre, [role="region"], [tabindex]:not([data-slide]):not([data-deck]), [contenteditable], [role="button"], [role="slider"], [role="radio"], [role="tab"], [role="textbox"], [role="combobox"], [role="listbox"], [role="spinbutton"], audio, video'))) return;
+      var index;
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') index = current - 1;
+      else if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') index = current + 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = slides.length - 1;
+      else return;
+      event.preventDefault();
+      go(index);
+    });
+    window.addEventListener('hashchange', readLocation);
+    window.addEventListener('popstate', readLocation);
+    wide.addEventListener('change', render);
+    print.addEventListener('change', render);
+    window.addEventListener('beforeprint', function () { printing = true; render(); });
+    window.addEventListener('afterprint', function () { printing = false; render(); });
+    deck.setAttribute('data-enhanced', '');
+    readLocation();
+  }
+
+  function enhanceLab(lab) {
+    var slider = lab.querySelector('[data-budget]');
+    var output = lab.querySelector('[data-budget-output]');
+    var used = lab.querySelector('[data-budget-used]');
+    var remaining = lab.querySelector('[data-budget-remaining]');
+    var meter = lab.querySelector('[data-budget-meter]');
+    var reset = lab.querySelector('[data-reset]');
+    if (!slider || !output || !used || !remaining || !meter || !reset) return;
+    var total = Number(lab.getAttribute('data-budget-total'));
+    var fixed = Number(lab.getAttribute('data-budget-fixed'));
+    if (!Number.isFinite(total) || !Number.isFinite(fixed) || total <= 0 || fixed < 0 || Number(slider.max) + fixed > total) return;
+    function update() {
+      var context = Number(slider.value);
+      var consumed = fixed + context;
+      output.textContent = String(context);
+      used.textContent = String(consumed);
+      remaining.textContent = String(total - consumed);
+      meter.value = consumed;
+      meter.textContent = consumed + ' of ' + total + ' tokens used';
+      slider.setAttribute('aria-valuetext', context + ' context tokens; ' + (total - consumed) + ' tokens remaining');
+    }
+    slider.addEventListener('input', update);
+    reset.addEventListener('click', function () { slider.value = slider.defaultValue; update(); });
+    update();
+    slider.disabled = false;
+    reset.disabled = false;
+  }
+
+  function labelText(input) {
+    return Array.from(input.labels || []).map(function (label) { return label.textContent.trim(); }).join(' ');
+  }
+
+  // Predict and reveal: choose, lock in, then reveal as a separate action, or reset.
+  function enhancePredict(root) {
+    var questions = Array.from(root.querySelectorAll('[data-predict-question]'));
+    var lock = root.querySelector('button[data-predict-lock]');
+    var reveal = root.querySelector('button[data-predict-reveal]');
+    var reset = root.querySelector('button[data-predict-reset]');
+    var status = root.querySelector('[data-predict-status]');
+    if (!questions.length || !lock || !reveal || !reset || !status) return;
+    var parts = questions.map(function (question) {
+      return {
+        radios: Array.from(question.querySelectorAll('input[type="radio"]')),
+        answer: question.querySelector('[data-predict-answer]'),
+        result: question.querySelector('[data-predict-result]'),
+      };
+    });
+    if (parts.some(function (part) {
+      return part.radios.length < 2 || !part.answer || !part.result ||
+        part.radios.filter(function (radio) { return radio.hasAttribute('data-correct'); }).length !== 1;
+    })) return;
+    var locked = false;
+    var revealed = false;
+    var noun = questions.length === 1 ? 'an answer' : 'an answer for every question';
+
+    function chosen(part) {
+      return part.radios.filter(function (radio) { return radio.checked; })[0] || null;
+    }
+    function render() {
+      var complete = parts.every(chosen);
+      parts.forEach(function (part) {
+        part.radios.forEach(function (radio) { radio.disabled = locked; });
+        part.answer.hidden = !revealed;
+        if (!revealed) part.result.textContent = '';
+        else {
+          var correct = part.radios.filter(function (radio) { return radio.hasAttribute('data-correct'); })[0];
+          part.result.textContent = chosen(part) === correct ? 'Correct.' : 'Not quite. The answer is ' + labelText(correct) + '.';
+        }
+      });
+      lock.disabled = locked || !complete;
+      reveal.disabled = !locked || revealed;
+      reset.disabled = false;
+      if (revealed) {
+        var score = parts.filter(function (part) { return chosen(part) && chosen(part).hasAttribute('data-correct'); }).length;
+        status.textContent = 'Revealed: ' + score + ' of ' + parts.length + ' correct.';
+      } else if (locked) status.textContent = 'Locked in. Reveal when everyone has locked in.';
+      else status.textContent = complete ? 'Ready to lock in.' : 'Choose ' + noun + ', then lock in.';
+    }
+
+    root.addEventListener('change', function (event) {
+      if (event.target instanceof HTMLInputElement && event.target.type === 'radio') render();
+    });
+    lock.addEventListener('click', function () {
+      if (!parts.every(chosen)) return;
+      var hadFocus = document.activeElement === lock;
+      locked = true;
+      render();
+      if (hadFocus) reveal.focus();
+    });
+    reveal.addEventListener('click', function () {
+      if (!locked) return;
+      var hadFocus = document.activeElement === reveal;
+      revealed = true;
+      render();
+      if (hadFocus) reset.focus();
+    });
+    reset.addEventListener('click', function () {
+      locked = false;
+      revealed = false;
+      parts.forEach(function (part) { part.radios.forEach(function (radio) { radio.checked = false; }); });
+      render();
+      parts[0].radios[0].focus();
+    });
+    render();
+  }
+
+  // Probability bars: authored labels and values, an SVG bar per row once enhanced.
+  function enhanceProbChart(chart) {
+    var svgNS = 'http://www.w3.org/2000/svg';
+    function renderRow(row) {
+      var label = row.querySelector('[data-prob-label]');
+      var value = row.querySelector('[data-prob-value]');
+      if (!label || !value) return;
+      var raw = row.getAttribute('data-value');
+      var number = raw === null || raw.trim() === '' ? NaN : Number(raw);
+      var valid = Number.isFinite(number) && number >= 0 && number <= 1;
+      var highlighted = row.hasAttribute('data-highlight');
+      var svg = row.querySelector('svg.prob-bar');
+      var flag = label.querySelector('[data-prob-flag]');
+      if (highlighted && !flag) {
+        flag = document.createElement('span');
+        flag.className = 'visually-hidden';
+        flag.setAttribute('data-prob-flag', '');
+        flag.textContent = ' (highlighted)';
+        label.appendChild(flag);
+      } else if (!highlighted && flag) flag.remove();
+      if (!valid) {
+        if (svg) svg.remove();
+        value.textContent = 'n/a';
+        return;
+      }
+      if (!svg) {
+        svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'prob-bar');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        ['track', 'bar'].forEach(function () {
+          var rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('height', '100%');
+          svg.appendChild(rect);
+        });
+        row.insertBefore(svg, value);
+      }
+      var rects = svg.querySelectorAll('rect');
+      rects[0].setAttribute('class', 'f-faint');
+      rects[0].setAttribute('width', '100%');
+      rects[1].setAttribute('class', highlighted ? 'f-accent' : 'f-muted');
+      rects[1].setAttribute('width', number * 100 + '%');
+      value.textContent = (number * 100).toFixed(1) + '%';
+    }
+    chart.querySelectorAll('[data-prob-row]').forEach(renderRow);
+    new MutationObserver(function (records) {
+      var rows = [];
+      records.forEach(function (record) {
+        if (record.target.matches('[data-prob-row]') && rows.indexOf(record.target) < 0) rows.push(record.target);
+      });
+      rows.forEach(renderRow);
+    }).observe(chart, { subtree: true, attributes: true, attributeFilter: ['data-value', 'data-highlight'] });
+  }
+
+  // Labelled slider whose readout comes from window.CursusFormulas[name](value, root).
+  function enhanceFormula(root) {
+    var input = root.querySelector('input[type="range"][data-formula-input]');
+    var output = root.querySelector('output[data-formula-output]');
+    var reset = root.querySelector('button[data-formula-reset]');
+    var formulas = window.CursusFormulas;
+    var formula = formulas && Object.prototype.hasOwnProperty.call(formulas, root.getAttribute('data-formula'))
+      ? formulas[root.getAttribute('data-formula')] : null;
+    if (!input || !output || !reset || typeof formula !== 'function') return;
+    function update() {
+      var text = String(formula(Number(input.value), root)).trim();
+      output.textContent = text;
+      input.setAttribute('aria-valuetext', text);
+    }
+    input.addEventListener('input', update);
+    reset.addEventListener('click', function () { input.value = input.defaultValue; update(); });
+    update();
+    input.disabled = false;
+    reset.disabled = false;
+  }
+
+  // Step-through controller; arrow keys act only on the focused stage itself.
+  function enhanceStepper(root) {
+    var stage = root.querySelector('[data-step-stage]');
+    var controls = root.querySelector('[data-step-controls]');
+    if (!stage || !controls) return;
+    var steps = Array.from(stage.querySelectorAll('[data-step]'));
+    var previous = controls.querySelector('button[data-step-prev]');
+    var next = controls.querySelector('button[data-step-next]');
+    var reset = controls.querySelector('button[data-step-reset]');
+    var status = controls.querySelector('[data-step-status]');
+    if (!steps.length || !previous || !next || !reset || !status) return;
+    var current = 0;
+
+    function render() {
+      var focused = document.activeElement;
+      steps.forEach(function (step, index) { step.hidden = index !== current; });
+      previous.disabled = current === 0;
+      next.disabled = current === steps.length - 1;
+      status.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+      root.setAttribute('data-step-current', String(current));
+      if ((focused === previous && previous.disabled) || (focused === next && next.disabled) ||
+          steps.some(function (step) { return step.hidden && step.contains(focused); })) stage.focus();
+    }
+    function go(index) {
+      index = Math.max(0, Math.min(steps.length - 1, index));
+      if (index === current) return;
+      current = index;
+      render();
+      root.dispatchEvent(new CustomEvent('cursus:step', { bubbles: true, detail: { index: current } }));
+    }
+
+    previous.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    reset.addEventListener('click', function () { go(0); });
+    stage.addEventListener('keydown', function (event) {
+      if (event.target !== stage || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      var index;
+      if (event.key === 'ArrowLeft') index = current - 1;
+      else if (event.key === 'ArrowRight') index = current + 1;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = steps.length - 1;
+      else return;
+      event.preventDefault();
+      go(index);
+    });
+    controls.hidden = false;
+    render();
+  }
+
+  function init() {
+    enhanceDisclosurePrint();
+    document.querySelectorAll('[data-deck]').forEach(enhanceDeck);
+    document.querySelectorAll('[data-lab]').forEach(enhanceLab);
+    document.querySelectorAll('[data-predict]').forEach(enhancePredict);
+    document.querySelectorAll('[data-prob-chart]').forEach(enhanceProbChart);
+    document.querySelectorAll('[data-formula]').forEach(enhanceFormula);
+    document.querySelectorAll('[data-stepper]').forEach(enhanceStepper);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+  <!-- shared-script:end -->
+  <script>/* Page-specific: copy each launch command and prompt from the notes. */
+(function () {
+  'use strict';
+  Array.from(document.querySelectorAll('[data-copy]')).forEach(function (button) {
+    var source = document.getElementById(button.getAttribute('data-copy'));
+    var status = button.parentNode.querySelector('[data-copy-status]');
+    var slide = button.closest('[data-slide]');
+    if (!source || !status) return;
+    // Where the browser refuses the clipboard, select the text so Ctrl+C copies it.
+    function select() {
+      var range = document.createRange();
+      range.selectNodeContents(source);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C to copy';
+    }
+    function copied() {
+      button.textContent = 'Copied';
+      status.textContent = 'Copied ' + (button.getAttribute('data-copy-what') || 'the text');
+    }
+    button.addEventListener('click', function (event) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(source.textContent).then(copied, select);
+      else select();
+      // After a pointer press, focus goes back to the slide so a clicker or the arrow keys still turn slides.
+      if (event.detail > 0 && slide) slide.focus({ preventScroll: true });
+    });
+    button.hidden = false;
+  });
+})();
+</script>
+  <script>
+  // The receiving lab can inspect coordinates without executing the other agent's code.
+  (function () {
+    const form = document.getElementById('evidence');
+    const input = document.getElementById('points');
+    const result = document.getElementById('comparison');
+    const plots = Array.from(document.querySelectorAll('#replay .route-pair figure'));
+    const letters = 'ABCDE';
+    function compare() {
+      let pts;
+      try { pts = JSON.parse(input.value); } catch { pts = null; }
+      if (!Array.isArray(pts) || pts.length !== 5 || !pts.every(p =>
+        Array.isArray(p) && p.length === 2 && p.every((v, i) => Number.isInteger(v) && v >= 0 && v <= (i ? 6 : 8)))
+        || new Set(pts.map(p => p.join(','))).size !== 5) {
+        result.textContent = 'Use five distinct [x,y] pairs in A–E order. Use integers x = 0–8 and y = 0–6. The plots still show the previous input.';
+        return;
+      }
+      const sq = (a,b) => (pts[a][0] - pts[b][0]) ** 2 + (pts[a][1] - pts[b][1]) ** 2;
+      const length = path => path.slice(1).reduce((s, j, i) => s + Math.sqrt(sq(path[i], j)), 0);
+      const greedy = [0];
+      const left = [1,2,3,4];
+      let tie = false;
+      while (left.length) {
+        const last = greedy[greedy.length - 1];
+        left.sort((a,b) => sq(last,a) - sq(last,b) || a - b);
+        if (left.length > 1 && sq(last,left[0]) === sq(last,left[1])) tie = true;
+        greedy.push(left.shift());
+      }
+      greedy.push(0);
+      let best = greedy;
+      function visit(route, rest) {
+        if (!rest.length) {
+          const tour = route.concat(0);
+          if (length(tour) < length(best) - 1e-12) best = tour;
+        }
+        for (const j of rest) visit(route.concat(j), rest.filter(k => j !== k));
+      }
+      visit([0], [1,2,3,4]);
+      [greedy, best].forEach((tour, i) => {
+        const plot = plots[i];
+        const positions = pts.map(([x, y]) => [27 + 34*x, 220 - 34*y]);
+        const path = tour.map(j => letters[j]).join(' → ');
+        plot.querySelector('b').textContent = length(tour).toFixed(2);
+        plot.querySelector('figcaption').textContent = path;
+        plot.querySelector('svg').setAttribute('aria-label', (i ? 'Shortest' : 'Nearest first') + ' tour ' + path);
+        plot.querySelector('polyline').setAttribute('points', tour.map(j => positions[j].join(',')).join(' '));
+        plot.querySelectorAll('g[transform]').forEach((g, j) => {
+          const [x,y] = positions[j];
+          g.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+          const label = g.querySelector('text');
+          label.setAttribute('x', x > 270 ? -12 : 12);
+          label.setAttribute('y', y < 30 ? 20 : -8);
+          label.setAttribute('text-anchor', x > 270 ? 'end' : 'start');
+        });
+      });
+      const excess = 100 * (length(greedy) / length(best) - 1);
+      const verdict = tie ? 'Excluded. A nearest choice ties. The plot breaks ties alphabetically.'
+        : (excess >= 25 ? 'Meets the 25% target.' : 'Below the 25% target.');
+      const kind = input.value === input.defaultValue ? 'Worked example' : 'Entered points';
+      result.textContent = kind + ' · Nearest first adds ' + excess.toFixed(2) + '%. ' + verdict;
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); compare(); });
+    document.getElementById('example').addEventListener('click', () => { input.value = input.defaultValue; compare(); });
+    form.hidden = false;
+  })();
+  </script>
+</body>
+</html>
