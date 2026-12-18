@@ -33,6 +33,58 @@ bash setup/git-hooks.sh
 This sets the clone's `core.hooksPath` to `.githooks/`, activating the protected-main checks.
 It is safe to repeat. Run it yourself once per clone; agents do not activate it automatically.
 
+## Optional tmux workspace
+
+On Linux, WSL and macOS, [student setup](student/README.md#optional-tmux-workspace)
+can install tmux and optionally make plain `tmux` open the workspace in this clone.
+You can also use the launcher directly.
+
+Use a UTF-8 terminal with mouse support and tmux (tested with 3.6). On Debian or
+Ubuntu, install the system packages with `sudo apt install tmux ncurses-term`
+(the latter provides the `tmux-256color` terminal description). No plugins or
+special fonts are required.
+
+From a terminal outside tmux, run `./scripts/tmux.sh`. Each checkout gets its own
+server and a persistent session named `cursus`. The launcher loads
+[`tmux.conf`](tmux.conf) in place of your personal config. It writes nothing to
+your home directory. Detach and run the same command to reconnect.
+
+At 60 columns or wider the bar shows free space on the checkout's filesystem
+and the number of your hosts listed by `rhi host ls` across all states. The count
+is cached for one minute. The bar uses the presentation palette. A positive host
+count appears in teal. The free-space indicator turns amber at 90% disk usage.
+`RHI ?` means the list was unavailable. Only a successful empty listing shows `RHI 0`.
+
+The optional host count needs a host-capable RHI CLI and a working login. The
+Session 02 pin predates `host ls`. To keep that install intact, you can install
+the newer CLI in a separate environment under your home directory and launch
+the workspace with it on PATH (start a fresh project server for PATH changes).
+
+```sh
+uv venv --python 3.12 ~/.local/share/cursus-rhi
+uv pip install --python ~/.local/share/cursus-rhi/bin/python \
+  "git+https://github.com/GuilhemBusset/research-harness-inference@2cc1498e8acf0b8cdf12aae0d961b3293d0beb57#subdirectory=client"
+PATH="$HOME/.local/share/cursus-rhi/bin:$PATH" ./scripts/tmux.sh
+```
+
+Click **CURSUS ▾** at the top left to split, zoom, open a window or detach.
+Click a pane or window tab to focus it, drag a divider to resize, or right-click
+a pane or tab for more actions. Scroll over tabs to change windows and over
+shell output to browse history. Press `q` to leave scrollback. Mouse-aware
+programs can handle their own clicks and scrolling.
+
+Press **Ctrl-b**, release it, then use a key below.
+
+| Key | Action |
+| --- | --- |
+| `c` | Open a window in the active directory |
+| `\|` / `-` | Split right / below in the active directory |
+| `h` / `j` / `k` / `l` | Focus left / down / up / right |
+| `z` / `w` | Toggle zoom / browse windows |
+| `m` | Toggle mouse handling for terminal text selection |
+| `r` | Reload the project config, including enabling the mouse |
+| `d` | Detach and keep processes running |
+
 ## HTML authors: install browser tooling
 
 Install [Node.js](https://nodejs.org/en/download) 22 or newer, including npm, then run:
