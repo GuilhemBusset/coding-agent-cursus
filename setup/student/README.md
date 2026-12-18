@@ -120,12 +120,47 @@ You never need them. Each one also has an environment-variable form, because
 | `--yes` | `-Yes` | `CURSUS_YES=1` | do not ask to confirm the plan |
 | `--no-login` | `-NoLogin` | `CURSUS_NO_LOGIN=1` | skip the logins and the setup check; the output says so |
 | `--dry-run` | `-DryRun` | `CURSUS_DRY_RUN=1` | print the plan and change nothing |
+| `--tmux MODE` | — | `CURSUS_TMUX` | `off`, `manual` or `auto` for the [optional workspace](#optional-tmux-workspace) |
 | `--dir DIR` | `-Dir DIR` | `CURSUS_DIR` | clone somewhere other than `~/coding-agent-cursus` |
 
 With `--yes --agent <a> --no-login` it runs without a single prompt (this is how CI runs it).
 Without a terminal it stops with a message, unless it has those three. It never sets or unsets
 `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`; it only warns, without showing the value, when
 `ANTHROPIC_API_KEY` is set, because Claude Code would use that key instead of your subscription.
+
+### Optional tmux workspace
+
+On Linux, WSL and macOS the installer asks whether you want a detachable terminal
+workspace with mouse controls. Press Enter to skip it. All exercises work without it.
+The PowerShell installer leaves native Windows unchanged.
+
+- **Manual** uses `./scripts/tmux.sh` from the clone root. No shortcut is added.
+- **Auto** is a second opt-in for Bash or Zsh. Open a new terminal anywhere in
+  this clone and type `tmux`. Other repositories, commands with arguments such as
+  `tmux ls`, and calls inside tmux still use the normal executable. Existing aliases
+  and functions take precedence. Use `command tmux` to bypass the shortcut.
+- **Off** skips this step. This is the default with `--yes` and `--dry-run`.
+  Preview automatic setup with `bash setup/student/install.sh --dry-run --tmux auto`.
+
+Both workspace modes reuse an existing tmux. If missing, setup offers the distribution's
+package in its normal system location via apt (also `ncurses-term`), dnf or pacman,
+or the Homebrew formula on macOS if Homebrew is installed. The plan shows the exact
+command before confirmation. If installation fails or no package manager is supported,
+the rest of the course setup still works. See the [workspace guide](../README.md#optional-tmux-workspace)
+for controls, disk space and the optional RHI host count.
+
+Automatic setup adds one marked function to the file shown in the plan. It uses
+`~/.bashrc` on Linux and WSL or `~/.zshrc` for Zsh (respecting exported `ZDOTDIR`).
+For macOS Bash it uses `~/.bash_profile` or an existing `~/.bash_login`. If only
+`~/.profile` exists, use manual mode so the shared login file stays intact. The
+function runs the launcher only when invoked. It loads no repository code at login.
+
+**Undo** by removing the block from `# BEGIN cursus tmux` through `# END cursus tmux`
+in that file and opening a new terminal. Reruns leave an existing block intact,
+including when you choose off. Remove it first to switch clones. If you also want
+to remove a newly installed tmux, use `sudo apt-get remove tmux`, `sudo dnf remove tmux`,
+`sudo pacman -R tmux` or `brew uninstall tmux` as appropriate. Remove `ncurses-term`
+only if setup added it and no other tools need it.
 
 ## Tracks
 

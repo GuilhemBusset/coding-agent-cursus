@@ -28,13 +28,14 @@ esac
 exit 0
 """
 VERSIONS = {"gh": "gh version 2.65.1 (2025-01-06)", "claude": "2.1.7 (Claude Code)", "codex": "codex-cli 0.98.3"}
-ANSWERS = [("Which agent do you use?", "3"), ("Go ahead? [Y/n]", ""),
+ANSWERS = [("Which agent do you use?", "3"), ("Use the optional tmux workspace", ""),
+           ("Go ahead? [Y/n]", ""),
            ("Your name, for your git commits:", "Ada Student"), ("Your email, for your git commits:", "ada@example.com")]
 
 
-def on_a_terminal(argv: list[str], env: dict[str, str], cwd) -> tuple[int, str, list[str]]:
+def on_a_terminal(argv: list[str], env: dict[str, str], cwd, answers=ANSWERS) -> tuple[int, str, list[str]]:
     """Runs argv with a pseudo-terminal as its controlling terminal (so /dev/tty opens), answering
-    each prompt in ANSWERS as it appears. Returns the exit code, the output, and the prompts seen."""
+    each prompt in answers as it appears. Returns the exit code, the output, and the prompts seen."""
     master, slave = os.openpty()
 
     def controlling_tty() -> None:
@@ -55,7 +56,7 @@ def on_a_terminal(argv: list[str], env: dict[str, str], cwd) -> tuple[int, str, 
             if not chunk:
                 break
             out += chunk
-            for prompt, answer in ANSWERS:
+            for prompt, answer in answers:
                 if out.count(prompt) > asked.count(prompt):
                     asked.append(prompt)
                     os.write(master, (answer + "\n").encode())
@@ -101,3 +102,35 @@ def test_an_interactive_run_asks_on_the_terminal_logs_in_and_runs_the_check(tmp_
     assert order == sorted(order) and calls[order[0]].startswith("gh "), "GitHub first, then the agents"
     assert "logins: skipped" not in out and "setup check: skipped" not in out
     assert "result: PASS" in out and "Next steps:" in out, out
+
+
+def test_interactive_tmux_install_respects_separate_shortcut_choice(tmp_path):
+    box = Box(tmp_path)
+    box.real("git")
+    for name in ("curl", "gh", "claude", "mise", "uv"):
+        box.stub(name)
+    box.stub("id", "#!/bin/sh\necho 0\n")
+    box.stub("apt-get", """#!/bin/sh
+echo "apt-get $*" >> "$STUB_LOG"
+printf '#!/bin/sh\\necho native\\n' > "$HOME/../bin/tmux"
+chmod +x "$HOME/../bin/tmux"
+""")
+    box.os_release("ID=ubuntu\n", wsl=True)
+    repo = course(tmp_path, {"01-alpha": ("mise.toml", "pyproject.toml", "uv.lock")})
+    launcher = repo / "scripts/tmux.sh"
+    launcher.parent.mkdir()
+    launcher.write_text("#!/bin/sh\necho workspace\n")
+    launcher.chmod(0o755)
+    box.env["SHELL"] = "/bin/zsh"
+    for answer in ("", "y"):
+        answers = [
+            ("Use the optional tmux workspace", "y"), ("Add a function", answer),
+            ("Go ahead? [Y/n]", ""), ("Your name, for your git commits:", "Ada"),
+            ("Your email, for your git commits:", "ada@example.com"),
+        ]
+        code, out, _ = on_a_terminal(
+            ["bash", str(repo / "setup/student/install.sh"), "--agent", "claude", "--no-login"],
+            box.env, box.root, answers)
+        assert code == 0, out
+        assert (box.home / ".zshrc").exists() == bool(answer)
+        assert box.calls().count("apt-get install -y tmux ncurses-term") == 1

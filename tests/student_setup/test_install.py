@@ -268,3 +268,64 @@ def test_windows_run_through_iex_leaves_an_existing_clone_as_it_is(tmp_path):
     assert f"clone: {repo} already exists, left as it is" in result.stdout
     assert "[setup] sessions/01-alpha: synced" in result.stdout and "setup check: skipped (-NoLogin)" in result.stdout
     assert not [c for c in box.calls() if c.startswith("winget") or " auth " in c]
+
+
+def test_tmux_shortcut_is_opt_in_idempotent_and_scoped_to_one_clone(tmp_path):
+    box = Box(tmp_path)
+    stubbed_tools(box)
+    box.stub("tmux")
+    repo = course(tmp_path / "space & quote's", {"01-alpha": ("mise.toml", "pyproject.toml", "uv.lock")})
+    launcher = repo / "scripts/tmux.sh"
+    launcher.parent.mkdir()
+    launcher.write_text('#!/bin/sh\necho workspace\n')
+    launcher.chmod(0o755)
+    args = ["bash", str(repo / "setup/student/install.sh"), "--yes", "--agent", "claude", "--no-login"]
+    rc = box.home / ".bashrc"
+    rc.write_text("export EXISTING=ok\n")
+    before = rc.read_bytes()
+    for flags in ([], ["--tmux", "manual"], ["--tmux", "auto", "--dry-run"]):
+        result = box.run(args + flags, SHELL="/bin/bash")
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert rc.read_bytes() == before
+
+    for _ in range(2):
+        result = box.run(args, SHELL="/bin/bash", CURSUS_TMUX="auto")
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert rc.read_bytes().startswith(before)
+        assert rc.read_bytes().count(b"# BEGIN cursus tmux") == 1
+
+    other = tmp_path / "other"
+    (other / "scripts").mkdir(parents=True)
+    (other / "scripts/tmux.sh").symlink_to(launcher)
+    git(other, "init", "-q")
+    result = box.run(["bash", "-c", '''
+        source ~/.bashrc
+        echo "$EXISTING"
+        tmux
+        tmux ls
+        TMUX=nested tmux
+        cd "$1" && tmux
+    ''', "bash", str(other)], cwd=repo / "sessions")
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == ["ok", "workspace"]
+    assert [c.strip() for c in box.calls() if c.startswith("tmux ")] == ["tmux ls", "tmux", "tmux"]
+
+
+@pytest.mark.parametrize(("system", "package"), [
+    ("Linux", "sudo apt-get install -y tmux ncurses-term"),
+    ("Darwin", "brew install tmux"),
+])
+def test_optional_tmux_install_failure_keeps_course_usable(tmp_path, system, package):
+    box = Box(tmp_path)
+    stubbed_tools(box)
+    box.stub("xcode-select")
+    box.stub("sw_vers")
+    box.stub("id", "#!/bin/sh\necho 1000\n")
+    box.stub(package.split()[0], '#!/bin/sh\necho "$0 $*" >> "$STUB_LOG"\nexit 1\n')
+    repo = course(tmp_path, {"01-alpha": ("mise.toml", "pyproject.toml", "uv.lock")})
+    args = ["bash", str(repo / "setup/student/install.sh"), "--yes", "--agent", "claude", "--no-login"]
+    for flags in ([], ["--tmux=auto", "--dry-run"], ["--tmux=auto"]):
+        result = box.run(args + flags, FAKE_OS=system, SHELL="/bin/zsh")
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert not (box.home / ".zshrc").exists()
+        assert sum(c.endswith(package) for c in box.calls()) == int(flags == ["--tmux=auto"])

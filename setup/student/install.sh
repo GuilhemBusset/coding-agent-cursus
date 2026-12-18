@@ -18,6 +18,7 @@
 #   --agent A      CURSUS_AGENT=A      claude, codex or both (otherwise it asks)
 #   --no-login     CURSUS_NO_LOGIN=1   skip the logins and the setup check (step 6 and 9)
 #   --dry-run      CURSUS_DRY_RUN=1    print the plan and change nothing
+#   --tmux MODE    CURSUS_TMUX=MODE    off, manual (launcher), auto (bare tmux in this clone)
 #   --dir DIR      CURSUS_DIR=DIR      where to clone (default ~/coding-agent-cursus)
 #
 # A download can fail for a moment (a 504 from GitHub, a dropped connection): each official
@@ -38,7 +39,7 @@ fail() {
 }
 have() { command -v "$1" >/dev/null 2>&1; }
 truthy() {
-  case "${1:-}" in 1 | true | TRUE | True | yes | YES | Yes | y) return 0 ;; *) return 1 ;; esac
+  case "${1:-}" in 1 | true | TRUE | True | yes | YES | Yes | y | Y) return 0 ;; *) return 1 ;; esac
 }
 # Is there a terminal to ask on? With `curl | bash` stdin is the script, so ask on /dev/tty.
 tty_ok() { (: </dev/tty) 2>/dev/null; }
@@ -98,8 +99,37 @@ EOF
 
 usage() { sed -n '2,25p' "${BASH_SOURCE[0]:-/dev/null}" 2>/dev/null | sed 's/^# \{0,1\}//'; }
 
+# Embed the approved path literally. Never source repository code at shell startup.
+enable_workspace() {
+  local rc=$1 clone=$2
+  if [ -f "$rc" ] && grep -Fqx '# BEGIN cursus tmux' "$rc"; then
+    say "Existing cursus tmux shortcut in $rc left unchanged."
+    return
+  fi
+  {
+    printf '\n# BEGIN cursus tmux\n'
+    cat <<'SHELL'
+if ! alias tmux >/dev/null 2>&1 && ! typeset -f tmux >/dev/null 2>&1; then
+  function tmux {
+SHELL
+    printf '    local cursus_root=%q\n' "$clone"
+    cat <<'SHELL'
+    if [[ $# == 0 && -z ${TMUX:-} && -x "$cursus_root/scripts/tmux.sh" &&
+          "$(git rev-parse --show-toplevel 2>/dev/null)" -ef "$cursus_root" ]]; then
+      "$cursus_root/scripts/tmux.sh"
+    else
+      command tmux "$@"
+    fi
+  }
+fi
+# END cursus tmux
+SHELL
+  } >> "$rc" || return 1
+  say "Added the tmux shortcut to $rc. Open a new terminal in $clone."
+}
+
 main() {
-  local yes agent no_login dry_run dir
+  local yes agent no_login dry_run dir workspace=${CURSUS_TMUX:-}
   yes=${CURSUS_YES:-}
   agent=${CURSUS_AGENT:-}
   no_login=${CURSUS_NO_LOGIN:-}
@@ -112,6 +142,8 @@ main() {
       --agent=*) agent=${1#*=} ;;
       --no-login) no_login=1 ;;
       --dry-run) dry_run=1 ;;
+      --tmux) workspace=${2:-invalid}; shift ;;
+      --tmux=*) workspace=${1#*=}; workspace=${workspace:-invalid} ;;
       --dir) dir=${2:-}; shift ;;
       --dir=*) dir=${1#*=} ;;
       -h | --help) usage; return 0 ;;
@@ -123,6 +155,7 @@ main() {
   truthy "$no_login" && no_login=1 || no_login=""
   truthy "$dry_run" && dry_run=1 || dry_run=""
   case $agent in "" | claude | codex | both) ;; *) fail "options" "--agent must be claude, codex or both, not '$agent'" "rerun with --agent claude, --agent codex or --agent both" ;; esac
+  case $workspace in "" | off | manual | auto) ;; *) fail "options" "--tmux expects off, manual or auto" ;; esac
   # Seconds to wait before each new attempt of a failed installer (prepare.py reads the same).
   # Only digits and spaces, checked before it is ever split: then no word of it can be a glob.
   local delays
@@ -357,6 +390,45 @@ $sudo dnf install -y gh"
     if [ -e "$clone/.git" ]; then clone_how="reuse the existing clone, as it is"; else clone_how="git clone $clone_url"; fi
   fi
 
+  # tmux is independent of the required tools. Never opt in via --yes alone.
+  local rc="" tmux_install=() tmux_prefix=""
+  case ${SHELL:-} in
+    */zsh | zsh) rc="${ZDOTDIR:-$HOME}/.zshrc" ;;
+    */bash | bash)
+      rc="$HOME/.bashrc"
+      if [ "$os" = Darwin ]; then
+        rc="$HOME/.bash_profile"
+        # Creating .bash_profile would prevent Bash from reading an existing .profile.
+        if [ -f "$HOME/.profile" ]; then rc=""; fi
+        for f in .bash_profile .bash_login; do
+          if [ -f "$HOME/$f" ]; then rc="$HOME/$f"; break; fi
+        done
+      fi ;;
+  esac
+  if [ -z "$workspace$yes$dry_run" ] && tty_ok; then
+    ask "[setup] Use the optional tmux workspace with mouse controls (install tmux if missing)? [y/N] "
+    if truthy "$REPLY"; then
+      workspace=manual
+      if [ -n "$rc" ]; then
+        ask "[setup] Add a function to $rc so plain tmux uses the theme in this clone? [y/N] "
+        if truthy "$REPLY"; then workspace=auto; fi
+      fi
+    fi
+  fi
+  workspace=${workspace:-off}
+  if [ "$workspace" != off ] && ! have tmux; then
+    tmux_prefix=$sudo
+    case $pm in
+      apt) tmux_install=(apt-get install -y tmux ncurses-term) ;;
+      dnf) tmux_install=(dnf install -y tmux) ;;
+      pacman) tmux_install=(pacman -S --needed --noconfirm tmux) ;;
+      *) if [ "$os" = Darwin ] && have brew; then
+           tmux_prefix=""
+           tmux_install=(brew install tmux)
+         fi ;;
+    esac
+  fi
+
   say "Plan (nothing has changed yet):"
   line_for() { # tool floor how-if-missing
     local v
@@ -385,6 +457,18 @@ $sudo dnf install -y gh"
       codex) line_for codex "" "the current Codex from https://chatgpt.com/codex/install.sh, into ~/.local/bin and ~/.codex" ;;
     esac
   done
+  if [ "$workspace" != off ]; then
+    if have tmux; then
+      note "tmux present: use $clone/scripts/tmux.sh"
+    elif [ "${#tmux_install[@]}" -gt 0 ]; then
+      note "optional workspace: ${tmux_prefix:+$tmux_prefix }${tmux_install[*]}"
+    else
+      note "tmux unavailable: install it separately (see setup/README.md)"
+    fi
+    if [ "$workspace" = auto ]; then
+      note "automatic activation if tmux is available: ${rc:-unsupported shell, use the launcher}"
+    fi
+  fi
   if [ -z "$agent" ]; then note "(it asks which agent you use: Claude Code, Codex or both)"; fi
   if [ -n "$yes" ] && [ -n "$no_login" ]; then
     printf '  %-8s %s\n' "identity" "your git user.name and user.email: not asked for (--yes --no-login)"
@@ -701,6 +785,19 @@ $sudo dnf install -y gh"
     uv run --no-project --python 3.12 python "$clone/setup/student/prepare.py" --repo "$clone" --no-check </dev/null || exit 1
   else
     uv run --no-project --python 3.12 python "$clone/setup/student/prepare.py" --repo "$clone" </dev/null || exit 1
+  fi
+  if [ "$workspace" != off ]; then
+    if [ "${#tmux_install[@]}" -gt 0 ]; then
+      ${tmux_prefix:+"$tmux_prefix"} "${tmux_install[@]}" </dev/null ||
+        say "Optional tmux installation failed. You can retry later."
+    fi
+    if ! have tmux || [ ! -x "$clone/scripts/tmux.sh" ]; then
+      say "Optional workspace unavailable. See setup/README.md."
+    elif [ "$workspace" = auto ] && [ -n "$rc" ]; then
+      enable_workspace "$rc" "$clone" || say "Could not enable the shortcut. Use $clone/scripts/tmux.sh."
+    else
+      say "Start the workspace with $clone/scripts/tmux.sh"
+    fi
   fi
   say "Done: the course is in $clone."
 }
